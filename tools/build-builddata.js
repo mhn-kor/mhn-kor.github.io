@@ -502,6 +502,19 @@ async function main() {
   }
   sets.sort((a, b) => a.g - b.g || a.u - b.u || a.id - b.id);
 
+  /* 장비 스킬 레벨이 스킬 최대치를 넘으면 최대치로 자른다. 패치로 최대치가 줄어도 번들은 늦게 바뀐다
+     (2026-12-09 집중 5→3: 카니발26 대검·해머·활의 집중 5가 게임에서 3으로 줄었음, 사용자 확인). 자른 것은 알린다. */
+  const clamped = [];
+  const clamp = (where, list) => (list || []).forEach(x => {
+    if (skillMax[x.s] && x.lv > skillMax[x.s]) { clamped.push(`${where} ${x.s} ${x.lv}→${skillMax[x.s]}`); x.lv = skillMax[x.s]; }
+  });
+  for (const s of sets) {
+    for (const [part, p] of Object.entries(s.pieces)) clamp(`${s.key}/${part}`, p.skills);
+    clamp(`${s.key}/무기 공통`, s.weaponSkills);
+    for (const w of s.weapons) clamp(`${s.key}/${w.t}`, w.sk);
+  }
+  if (clamped.length) process.stderr.write(`스킬 최대치로 자름 ${clamped.length}개: ${clamped.join(', ')}\n`);
+
   const out = {
     parts: SLOTS.map(s => ({ k: s, n: PART_KO[s] })),
     weaponTypes: WEAPONS.map(([k, , n]) => ({ k, n })),

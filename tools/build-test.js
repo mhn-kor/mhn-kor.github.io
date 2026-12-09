@@ -1094,6 +1094,15 @@ check('스킬 표시를 끄면 같은 목록이 아이콘 격자가 된다', () 
   assert.ok(on.includes('bd-gh') && !off.includes('bd-gh'), '격자에 소재 머리글이 남아 있습니다');
 });
 
+// 2026-12-09 집중 최대 5→3: 장비 레벨도 최대치로 자른다 (카니발26 대검·해머·활 집중 5 → 3, 사용자 게임 확인).
+check('장비 스킬 레벨은 스킬 최대치를 넘지 않는다 (집중 최대 3)', () => {
+  assert.strictEqual(BUILD.maxLv['집중'], 3);
+  for (const t of ['great-sword', 'hammer', 'bow'])
+    assert.deepStrictEqual(BUILD.sets.find(s => s.key === 'carnival-26').weapons.find(w => w.t === t).sk.find(k => k.s === '집중').lv, 3, t);
+  for (const s of BUILD.sets) for (const k of [...Object.values(s.pieces).flatMap(p => p.skills), ...s.weaponSkills, ...s.weapons.flatMap(w => w.sk || [])])
+    if (BUILD.maxLv[k.s]) assert.ok(k.lv <= BUILD.maxLv[k.s], `${s.key} ${k.s} ${k.lv}`);
+});
+
 check('활 보정은 첫 Lv4와 집중을 별도로 계산하고 저장·공유한다 (3차지 ×1.25)', () => {
   const state = vm.runInContext('bdState', ctx);
   const set = { key: 'bow-eff-test', name: '활 테스트', pieces: {}, weaponSkills: [],
