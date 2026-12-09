@@ -375,8 +375,9 @@ function bdBowCycle(b, lvOf) {
   const arrows = w.x?.slice(0, 4);
   const charge = arrows?.findIndex(x => /^Lv4\s+(연사|관통|확산)$/.test(x)) ?? -1;
   if (charge < 0) return { reason: '첫 Lv4 화살 정보를 확인할 수 없습니다.' };
-  const focus = Math.max(0, Math.min(5, lvOf.get('집중') || 0));
-  const reduction = [0, .05, .1, .15, .2, .3][focus];
+  // 집중은 패치로 최대 3, Lv마다 10/20/30% 단축 (2026-12-09 사용자. 예전 Lv5 30%가 지금 Lv3).
+  const focus = Math.max(0, Math.min(3, lvOf.get('집중') || 0));
+  const reduction = [0, .1, .2, .3][focus];
   const step = style === '강연사' ? 3 : 70 / 60, actions = style === '강연사' ? 3 : 2;
   const chargeTime = step * charge, current = chargeTime * (1 - reduction) + actions;
   const reference = step * 3 + actions;

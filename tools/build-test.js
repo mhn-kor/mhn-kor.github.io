@@ -1109,10 +1109,10 @@ check('활 보정은 첫 Lv4와 집중을 별도로 계산하고 저장·공유�
     assert.strictEqual(stats().bowCycle.current, 9);
     assert.strictEqual(stats().bowCycle.multiplier, 12 / 9 / 1.25, '2차지 사격은 3차지 보정이 빠짐');
     b.bowEfficiency = true;
-    const rates = [0, .05, .1, .15, .2, .3];
-    for (let lv = 0; lv <= 6; lv++) {
+    const rates = [0, .1, .2, .3];   // 집중 최대 5→3, 10/20/30% (2026-12-09 사용자)
+    for (let lv = 0; lv <= 4; lv++) {
       set.weaponSkills = lv ? [{ s: '집중', lv }] : [];
-      const s = stats(), rate = rates[Math.min(5, lv)];
+      const s = stats(), rate = rates[Math.min(3, lv)];
       assert.strictEqual(s.bowCycle.current, 6 * (1 - rate) + 3);
       assert.strictEqual(s.score, Math.round(3750 * 12 / s.bowCycle.current / 1.25));
       assert.strictEqual(s.co.F, 1);
