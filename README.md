@@ -716,7 +716,8 @@ node --use-system-ca tools/fetch-events.js   # schedule-data.js 다시 만들기
 node tools/schedule-test.js                  # 해석 규칙·데이터 형식 확인
 ```
 
-- **화·금 12:13(한국 시간)에 자동 갱신합니다** (`.github/workflows/schedule-update.yml`, 2026-11-14 사용자). 공식 파밍 공지는 거의 화요일 10:00에 올라오고
+- **화·금에 3시간마다(한국 시간 01:13 ~ 22:13, 하루 8번) 자동 갱신합니다** (`.github/workflows/schedule-update.yml`, 2026-11-14 사용자, 횟수는 2026-12-11).
+  GitHub 예약 실행이 사용량 때문에 8~18시간씩 늦어져(2026-11~12 실측) 하루 1번에서 늘렸습니다. 공식 파밍 공지는 거의 화요일 10:00에 올라오고
   (2026-03~11 파밍 기사 28건 중 25건, 나머지 3건은 금요일 10:00) 이벤트는 엿새 뒤 월요일에 시작합니다.
   위 두 줄을 돌려 검사를 통과하고 일정 내용이 바뀌었을 때만(실행 시각 `updatedAt`은 무시) `schedule-data.js`와 `index.html`의 캐시 버전 한 줄을 main에 커밋합니다.
   급하면 Actions 탭 «일정 갱신» → Run workflow. main에 봇 커밋이 생기므로 작업 브랜치를 main에 반영할 때는 main을 먼저 합칩니다(merge, rebase·강제 푸시 없음).
