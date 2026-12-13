@@ -1113,7 +1113,8 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
     assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, '힘 모으기【마비】': 3, 강갑신: 3, 견수공세: 5, 중순격: 5 }[n], n);
     assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
   }
-  assert.strictEqual(vm.runInContext("bdIcon('daim')", ctx), 'assets/stone/event.png', '아이콘이 생기기 전 임시');
+  assert.strictEqual(vm.runInContext("bdIcon('daim')", ctx), 'assets/monster/daim.png', '사용자 제공 아이콘 (2026-12-13)');
+  assert.strictEqual(vm.runInContext("bdIcon('winter-26')", ctx), 'assets/stone/event.png', '아이콘이 생기기 전 임시');
 });
 
 // 2026-12-09 집중 최대 5→3: 장비 레벨도 최대치로 자른다 (카니발26 대검·해머·활 집중 5 → 3, 사용자 게임 확인).

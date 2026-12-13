@@ -86,7 +86,7 @@ const HAND_SETS = [
     weaponSkills: [], weapons: [],
   },
   /* ── 2026-12-09 업데이트 (2026-12-13 사용자 제공 패치 정리 이미지). 공식·mhn.quest 공개 전 수작업 등록.
-     장비 이름은 임시(소재명 + 종류)이고 아이콘도 없다(build.js BD_NOICON). 공식 데이터가 나오면 항목을 지우고 생성기 값으로 바꾼다
+     장비 이름은 임시(소재명 + 종류). 아이콘은 사용자 제공(몬스터 3종, 2026-12-13), 동계 축제26 은 없음(build.js BD_NOICON). 공식 데이터가 나오면 항목을 지우고 생성기 값으로 바꾼다
      (번들 키가 여기 키와 다르면 SET_KEYS 로 연결해 저장 빌드·공유 링크를 유지). 신규 스킬은 점수 없음(build.js BD_PENDING_SKILLS). */
   {
     key: 's-mizu', name: '타마미츠네 희소종', en: 'Soulseer Mizutsune', u: 6, id: 102, g: 0, o: 999,

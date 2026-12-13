@@ -10,6 +10,8 @@
  * 둘 다 없으면 건너뜁니다. 그 키는 build.js 의 BD_NOICON 에 적어 두면 이벤트 표류석 아이콘으로 대신 나옵니다.
  *
  *   node tools/fetch-icons.js --keys=halloween-26,lunar-26   # 장비 자료보다 먼저 아이콘만 받아 둘 때
+ *   node tools/fetch-icons.js --from=s-mizu=tools/data/icon-src/s-mizu.png,...   # 가지고 있는 그림(PNG)으로 만들기
+ *                                                     (이미 있는 아이콘도 덮어씀 — 공식 아이콘이 바뀌었을 때, 2026-12-13)
  */
 const fs = require('fs');
 const path = require('path');
@@ -130,7 +132,19 @@ function crc32(buf) {
   return (c ^ -1) >>> 0;
 }
 
+/* --from=키=그림.png,… : 참조 사이트 대신 손에 있는 PNG 로 같은 처리(여백 자르기 → 64px)를 해 덮어쓴다. */
+function fromFiles(arg) {
+  for (const pair of arg.split(',').filter(Boolean)) {
+    const [key, file] = pair.split('=');
+    const img = decode(fs.readFileSync(path.resolve(file))), cut = trim(img);
+    fs.writeFileSync(path.join(DIR, `${key}.png`), encode(fit(cut, SIZE), SIZE));
+    process.stderr.write(`${key} ← ${file} (${img.w}×${img.h} → ${cut.w}×${cut.h} → ${SIZE})\n`);
+  }
+}
+
 async function main() {
+  const from = process.argv.find(a => a.startsWith('--from='))?.slice(7);
+  if (from) return fromFiles(from);
   const BUILD = new Function(fs.readFileSync(path.join(ROOT, 'build-data.js'), 'utf8') + ';return BUILD;')();
   const only = process.argv.find(a => a.startsWith('--keys='))?.slice(7).split(',').filter(Boolean);
   const need = (only || BUILD.sets.map(s => s.key)).filter(k => !fs.existsSync(path.join(DIR, `${k}.png`)));
