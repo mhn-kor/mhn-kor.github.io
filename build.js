@@ -260,7 +260,8 @@ function bdEffects(desc, name = '', weapon = null) {
   if (BD_AMMO_BOOST[name] && !bdAmmoBoostApplies(name, weapon)) return [];
   if (weapon?.t === 'gunlance' && ['포술', '포술·경지'].includes(name)) return [];
   /* 부위 파괴 축적은 HP 대미지가 아니다. 동작 한정 효과도 일반 대미지와 구분한다. */
-  /* 2026-12-09 업데이트 신규 스킬은 공식 수치·계산 방식 확인 전이라 점수에 넣지 않는다 (견수공세는 조건부 대미지로 읽히지만 보류). */
+  /* 2026-12-09 업데이트 신규 스킬은 점수에 넣지 않는다. 공식 공개 후 실제로 시험해 보고 넣는다 (2026-12-13 사용자).
+     견수공세는 조건부 대미지로 읽히지만 같은 이유로 보류. */
   if (BD_PENDING_SKILLS.has(name)) return [];
   if (name.startsWith('파괴왕') || ['라스트 샷', '후발 주자', '각성의 일격', '사냥꾼의 결속', '저스트 교격', '저스트 교격【지속】'].includes(name)) return [];
   if (BD_DAMAGE_SCOPE[name]) {
