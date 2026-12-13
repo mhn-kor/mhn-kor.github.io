@@ -22,7 +22,7 @@
     "counts": {
       "supported": 324,
       "unsupported": 438,
-      "unknown": 17
+      "unknown": 58
     },
     "nowcalc": {
       "source": "https://mhnowcalc.com/calc/build_editor_simple.php?lang=ko",
@@ -7609,6 +7609,210 @@
       "siteBaseMatches": true
     },
     {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "shield-sword",
+      "name": "다이묘자자미 한손검",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "great-sword",
+      "name": "다이묘자자미 대검",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "long-sword",
+      "name": "다이묘자자미 태도",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "dual-blades",
+      "name": "다이묘자자미 쌍검",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "hunting-horn",
+      "name": "다이묘자자미 수렵피리",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "lance",
+      "name": "다이묘자자미 랜스",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "gunlance",
+      "name": "다이묘자자미 건랜스",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "switch-axe",
+      "name": "다이묘자자미 슬래시액스",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "insect-glaive",
+      "name": "다이묘자자미 조충곤",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "light-gun",
+      "name": "다이묘자자미 라이트보우건",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "heavy-gun",
+      "name": "다이묘자자미 헤비보우건",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "daim",
+      "sourceSet": "daim",
+      "type": "bow",
+      "name": "다이묘자자미 활",
+      "element": "물",
+      "base": {
+        "atk": 1322,
+        "ele": 1358,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
       "set": "legi",
       "sourceSet": "legi",
       "type": "shield-sword",
@@ -14074,6 +14278,244 @@
       "siteBaseMatches": true
     },
     {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "shield-sword",
+      "name": "디노발드 아종 한손검",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "great-sword",
+      "name": "디노발드 아종 대검",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "long-sword",
+      "name": "디노발드 아종 태도",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "dual-blades",
+      "name": "디노발드 아종 쌍검",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "hammer",
+      "name": "디노발드 아종 해머",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "hunting-horn",
+      "name": "디노발드 아종 수렵피리",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "lance",
+      "name": "디노발드 아종 랜스",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "gunlance",
+      "name": "디노발드 아종 건랜스",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "switch-axe",
+      "name": "디노발드 아종 슬래시액스",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "charge-blade",
+      "name": "디노발드 아종 차지액스",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "insect-glaive",
+      "name": "디노발드 아종 조충곤",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "light-gun",
+      "name": "디노발드 아종 라이트보우건",
+      "element": null,
+      "base": {
+        "atk": 2698,
+        "ele": 0,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "heavy-gun",
+      "name": "디노발드 아종 헤비보우건",
+      "element": null,
+      "base": {
+        "atk": 2698,
+        "ele": 0,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "a-glav",
+      "sourceSet": "a-glav",
+      "type": "bow",
+      "name": "디노발드 아종 활",
+      "element": "마비",
+      "base": {
+        "atk": 2127,
+        "ele": 596,
+        "crit": -30
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
       "set": "kush",
       "sourceSet": "kush",
       "type": "shield-sword",
@@ -16352,6 +16794,244 @@
       }
     },
     {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "shield-sword",
+      "name": "타마미츠네 희소종 한손검",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "great-sword",
+      "name": "타마미츠네 희소종 대검",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "long-sword",
+      "name": "타마미츠네 희소종 태도",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "dual-blades",
+      "name": "타마미츠네 희소종 쌍검",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "hammer",
+      "name": "타마미츠네 희소종 해머",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "hunting-horn",
+      "name": "타마미츠네 희소종 수렵피리",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "lance",
+      "name": "타마미츠네 희소종 랜스",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "gunlance",
+      "name": "타마미츠네 희소종 건랜스",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "switch-axe",
+      "name": "타마미츠네 희소종 슬래시액스",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "charge-blade",
+      "name": "타마미츠네 희소종 차지액스",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "insect-glaive",
+      "name": "타마미츠네 희소종 조충곤",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "light-gun",
+      "name": "타마미츠네 희소종 라이트보우건",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "heavy-gun",
+      "name": "타마미츠네 희소종 헤비보우건",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
+      "set": "s-mizu",
+      "sourceSet": "s-mizu",
+      "type": "bow",
+      "name": "타마미츠네 희소종 활",
+      "element": "불",
+      "base": {
+        "atk": 2168,
+        "ele": 760,
+        "crit": 20
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
+    },
+    {
       "set": "mr-beast",
       "sourceSet": "mr-beast",
       "type": "shield-sword",
@@ -16553,6 +17233,23 @@
         "status": "unsupported"
       },
       "siteBaseMatches": true
+    },
+    {
+      "set": "winter-26",
+      "sourceSet": "winter-26",
+      "type": "shield-sword",
+      "name": "동계 축제26 한손검",
+      "element": "얼음",
+      "base": {
+        "atk": 1649,
+        "ele": 1231,
+        "crit": 0
+      },
+      "baseSource": "build-data.js",
+      "style": {
+        "status": "unknown",
+        "reason": "원본 소재 정보 없음"
+      }
     },
     {
       "set": "carnival-24",
@@ -17710,6 +18407,136 @@
   ],
   "issues": [
     {
+      "set": "daim",
+      "type": "shield-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "great-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "long-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "dual-blades",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "hunting-horn",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "lance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "gunlance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "switch-axe",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "insect-glaive",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "light-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "heavy-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "daim",
+      "type": "bow",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "shield-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "great-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "long-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "dual-blades",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "hammer",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "hunting-horn",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "lance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "gunlance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "switch-axe",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "charge-blade",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "insect-glaive",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "light-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "heavy-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "a-glav",
+      "type": "bow",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
       "set": "amat",
       "type": "shield-sword",
       "reason": "원본 소재 정보 없음"
@@ -17777,6 +18604,81 @@
     {
       "set": "amat",
       "type": "bow",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "shield-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "great-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "long-sword",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "dual-blades",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "hammer",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "hunting-horn",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "lance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "gunlance",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "switch-axe",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "charge-blade",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "insect-glaive",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "light-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "heavy-gun",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "s-mizu",
+      "type": "bow",
+      "reason": "원본 소재 정보 없음"
+    },
+    {
+      "set": "winter-26",
+      "type": "shield-sword",
       "reason": "원본 소재 정보 없음"
     },
     {

@@ -1094,6 +1094,28 @@ check('스킬 표시를 끄면 같은 목록이 아이콘 격자가 된다', () 
   assert.ok(on.includes('bd-gh') && !off.includes('bd-gh'), '격자에 소재 머리글이 남아 있습니다');
 });
 
+// 2026-12-09 업데이트 수작업 등록 (사용자 제공 패치 정리 이미지, 2026-12-13): 공식·번들 공개 전.
+check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다이묘자자미·동계 축제26', () => {
+  const set = k => BUILD.sets.find(s => s.key === k);
+  assert.deepStrictEqual(['s-mizu', 'a-glav', 'daim', 'winter-26'].map(k => [set(k).weapons.length, Object.keys(set(k).pieces).length]), [[14, 5], [14, 5], [12, 5], [1, 0]]);
+  assert.ok(set('s-mizu').weapons.every(w => w.atk === 2168 && w.e === '불' && w.ele === 760 && w.crit === 20));
+  const glav = set('a-glav').weapons;
+  assert.ok(glav.filter(w => /gun$/.test(w.t)).every(w => w.atk === 2698 && !w.e && w.crit === -30));
+  assert.ok(glav.filter(w => !/gun$/.test(w.t)).every(w => w.atk === 2127 && w.e === '마비' && w.ele === 596));
+  const daim = set('daim');
+  assert.ok(!daim.weapons.some(w => ['hammer', 'charge-blade'].includes(w.t)), '해머·차지액스 없음');
+  const wsk = t => bdWSkills(daim, daim.weapons.find(w => w.t === t)).map(x => x.s + x.lv).join();
+  assert.deepStrictEqual(['shield-sword', 'lance', 'heavy-gun', 'hunting-horn', 'bow'].map(wsk), ['견수공세1,추격1', '견수공세1', '견수공세1', '강갑신2,추격1', '강갑신2']);
+  assert.strictEqual(set('winter-26').weapons[0].styleSelectable, true);
+  // 신규 스킬은 설명만 있고 점수 없음 (견수공세는 조건부 대미지로 읽히지만 보류).
+  for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']) {
+    const rows = bdSkillLevels(n);
+    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, '힘 모으기【마비】': 3, 강갑신: 3, 견수공세: 5, 중순격: 5 }[n], n);
+    assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
+  }
+  assert.strictEqual(vm.runInContext("bdIcon('daim')", ctx), 'assets/stone/event.png', '아이콘이 생기기 전 임시');
+});
+
 // 2026-12-09 집중 최대 5→3: 장비 레벨도 최대치로 자른다 (카니발26 대검·해머·활 집중 5 → 3, 사용자 게임 확인).
 check('장비 스킬 레벨은 스킬 최대치를 넘지 않는다 (집중 최대 3)', () => {
   assert.strictEqual(BUILD.maxLv['집중'], 3);

@@ -238,6 +238,7 @@ function bdCombineEffects(effects) {
   return list;
 }
 
+const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']);
 function bdEffects(desc, name = '', weapon = null) {
   // 'LvN의 효과와 더불어'는 LvN 효과를 물려받는다 (예: 견인불발 3 = Lv2 회심 +50% + 자체 열상).
   const inherit = name && /^Lv(\d)의 효과와 더불어\s*/.exec(desc);
@@ -259,6 +260,8 @@ function bdEffects(desc, name = '', weapon = null) {
   if (BD_AMMO_BOOST[name] && !bdAmmoBoostApplies(name, weapon)) return [];
   if (weapon?.t === 'gunlance' && ['포술', '포술·경지'].includes(name)) return [];
   /* 부위 파괴 축적은 HP 대미지가 아니다. 동작 한정 효과도 일반 대미지와 구분한다. */
+  /* 2026-12-09 업데이트 신규 스킬은 공식 수치·계산 방식 확인 전이라 점수에 넣지 않는다 (견수공세는 조건부 대미지로 읽히지만 보류). */
+  if (BD_PENDING_SKILLS.has(name)) return [];
   if (name.startsWith('파괴왕') || ['라스트 샷', '후발 주자', '각성의 일격', '사냥꾼의 결속', '저스트 교격', '저스트 교격【지속】'].includes(name)) return [];
   if (BD_DAMAGE_SCOPE[name]) {
     const m = /대미지가 (\d+)% (?:상승|증가)/.exec(desc);
@@ -1103,7 +1106,7 @@ const BD_I = {
    brachy·a-somna 아이콘은 참조 사이트에 오르기 전까지 몬스터헌터 위키의 타 시리즈
    아이콘(MHWI·MHRS)을 임시로 담아 두었습니다 — 오르면 fetch-icons 로 교체합니다. */
 // 아이콘이 없는 세트는 이벤트 표류석 아이콘으로 대신한다. 이벤트 장비 아이콘은 mhn.quest에서 받는다 (tools/fetch-icons.js, 2026-10-23).
-const BD_NOICON = new Set([]);
+const BD_NOICON = new Set(['s-mizu', 'a-glav', 'daim', 'winter-26']);   // 2026-12-09 업데이트 수작업 세트: 아이콘이 생기면 뺀다
 const bdIcon = key => (BD_NOICON.has(key) ? 'assets/stone/event.png' : `assets/monster/${key}.png`);
 const bdMon = key => `<img class="bd-mi" src="${esc(bdIcon(key))}" width="26" height="26" alt="" loading="lazy">`;
 const bdChips = list => list.map(x => `<span class="chip">${esc(x.s)}<b>${x.lv}</b></span>`).join('');
