@@ -680,16 +680,15 @@ check('수수께끼의[U]는 메인 스킬 세 개를 3.3%로 표시한다', () 
   for (const skill of group.skills) assert.strictEqual(skill.levels.length, 5, `${skill.name} 레벨 수`);
 });
 
-// 2026-12-09 업데이트 (사용자 제공 패치 정리 이미지, 2026-12-13): 12개 스킬, 확률 미확인('—'). 코드는 링크용 고정값.
-check('수수께끼의【X】: 12개 스킬·고정 코드, 공유 링크로 되돌아오고 중순격은 점수 없음', () => {
+// 2026-12-09 업데이트 (사용자 제공 패치 정리 이미지, 2026-12-13): 다른 수수께끼 표류석처럼 ★ 스킬만, 각 3.3%. 코드는 링크용 고정값.
+check('수수께끼의【X】: ★ 3개·고정 코드, 공유 링크로 되돌아오고 중순격은 점수 없음', () => {
   const group = SMELT.groups.find(g => g.group === '수수께끼의【X】');
   assert.ok(group && group.mystery && group.code === 'x');
-  assert.strictEqual(group.skills.map(s => s.name + ':' + s.code).join(), '중순격:c,반사:r,투기 활성:t,비연:y,가드 성능:g,특수 게이지 가속【가드】:k,공격적인 방어:o,그룹 사냥 강화【공격】:p,그룹 사냥 강화【방어】:q,공격:a,방어:d,체력 증강:h');
-  assert.ok(group.skills.every(s => s.rate === '—' && s.levels.length >= 3));
-  assert.strictEqual(group.skills.filter(s => s.star).map(s => s.name).join(), '중순격,반사,투기 활성');
-  const b = { ...bdNewBuild(), w: 'daim', wt: 'shield-sword', helm: 'daim', ds: { helm: [{ c: '수수께끼의【X】', s: '중순격' }, { c: '수수께끼의【X】', s: '공격' }], mail: [], gloves: [], belt: [], greaves: [] } };
+  assert.strictEqual(group.skills.map(s => s.name + ':' + s.code).join(), '중순격:c,반사:r,투기 활성:t');
+  assert.ok(group.skills.every(s => s.star && s.rate === '3.3%' && s.levels.length === 5));
+  const b = { ...bdNewBuild(), w: 'daim', wt: 'shield-sword', helm: 'daim', ds: { helm: [{ c: '수수께끼의【X】', s: '중순격' }, { c: '수수께끼의【X】', s: '반사' }], mail: [], gloves: [], belt: [], greaves: [] } };
   const param = bdShareParam(b);
-  assert.ok(param.includes('helm|0|x|c') && param.includes('helm|1|x|a'), '짧은 코드로 담김');
+  assert.ok(param.includes('helm|0|x|c') && param.includes('helm|1|x|r'), '짧은 코드로 담김');
   assert.deepStrictEqual(JSON.parse(JSON.stringify(bdParse(param).ds.helm)), b.ds.helm);
   assert.strictEqual(new Map(bdTotals(b)).get('중순격'), 1);
 });
