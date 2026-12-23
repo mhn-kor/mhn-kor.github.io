@@ -1123,6 +1123,7 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
   assert.strictEqual(set('winter-26').weapons[0].name, '스노우툴');
   assert.ok(['s-mizu', 'a-glav', 'daim'].every(k => set(k).weapons.every(w => w.officialId) && !Object.values(set(k).pieces).some(p => p.name.startsWith(set(k).name))), '공식 이름');
   assert.strictEqual(glav.find(w => w.t === 'light-gun').x.join(), '마비탄 3,관통탄 3', '번들(참렬탄)이 아니라 공식 탄');
+  assert.strictEqual(set('diab').weapons.find(w => w.t === 'hunting-horn').x.join(), '진동 무효,청각 보호【대】,공격력UP【소】', '듀얼호른 공식 연주');
   assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(BUILD)), '번역 안 된 이름이 남았습니다 (SKILL_ALIAS)');
   // 신규 스킬은 설명만 있고 점수 없음 (견수공세는 조건부 대미지로 읽히지만 보류).
   for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']) {

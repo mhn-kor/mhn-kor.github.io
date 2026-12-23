@@ -230,6 +230,9 @@ const KINSECT_ENUM = {
   EXTEND_ENHANCEMENT: '善於採集', ENHANCEMENT_HARVEST_UP: '解除採集限制',
 };
 
+/* 번들의 연주가 공식과 다른 피리 (공식 피리 전체와 대조, 2026-12-23): 듀얼호른은 청각 보호【대】. */
+const SONG_FIX = { diab: { '聽覺保護【小】': '聽覺保護【大】' } };
+
 /* 탄·화살은 [종류, 레벨…] 배열, 병·포격은 문자열, 연주는 {키:곡}, 곤충은 {속성…}.
    화면에 그대로 쓸 수 있도록 짧은 문자열 배열로 눌러 담는다. */
 function weaponExtra(wkey, mon, X) {
@@ -453,6 +456,8 @@ async function main() {
         if (spec) wmon = { ...mon, kinsect: { type: z(spec.type), attack: z(spec.attack), performance: z(spec.perf), bonus: z(spec.bonus) } };
         else if (mon.kinsect) kinMiss.push(key);
       }
+      if (wkey === 'hunting-horn' && SONG_FIX[key] && mon.songs) wmon = { ...wmon,
+        songs: Object.fromEntries(Object.entries(mon.songs).map(([k, v]) => [k, SONG_FIX[key][v] || v])) };
       const curve = elem && mon[elem];
       const atk = curve && K7[curve.base] ? K7[curve.base].at(-1) : null;
       const ele = curve && curve.ele && K7[curve.ele] ? K7[curve.ele].at(-1) : null;
