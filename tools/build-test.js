@@ -1047,6 +1047,12 @@ check('장비 목록은 몬스터·이벤트·기본 소재별 가나다순이�
   const keys = list => list.map(s => s.key).join(',');
   const before = JSON.stringify(BUILD);
   assert.strictEqual(keys(vm.runInContext('bdListSets()', ctx)), keys(sorted));
+  // 고유 이름이 있는 이벤트 무기는 무기 이름으로 보이고, 그 이름으로 이벤트 묶음 안에서 정렬된다.
+  const label = (k, wt) => vm.runInContext('bdSetLabel', ctx)(BUILD.sets.find(s => s.key === k), wt);
+  assert.strictEqual([['winter-26', 'shield-sword'], ['winter-25', 'dual-blades'], ['winter-25', 'bow'], ['summer-26', 'gunlance'], ['spring-26', 'light-gun'], ['halloween-25', 'hunting-horn'],
+    ['halloween-24', 'long-sword'], ['mr-beast', 'shield-sword'], ['carnival-26', 'bow'], ['hope', 'bow'], ['espi', 'bow'], ['halloween-24', undefined]].map(x => label(...x)).join(),
+    '스노우툴,트윈리스,랩핑애로우,트로피컬캐논,로즈어썰트,스컬휘슬,데스퍼레이션,MrBeast 소드,카니발26,호프,에스피나스,할로윈24');
+  const sortedFor = wt => [...BUILD.sets].sort((a, b) => a.g - b.g || label(a.key, wt).localeCompare(label(b.key, wt), 'ko'));
   // 아종·희소종은 원종 바로 뒤에 이어진다.
   sorted.forEach((s, i) => { const m = /^(.+) (아종|희소종)$/.exec(s.name); if (m) assert.ok(sorted[i - 1].name.startsWith(m[1]), s.name); });
   // 자동빌드 계산이 쓰는 순서는 공식 순번 그대로 둔다.
@@ -1068,7 +1074,7 @@ check('장비 목록은 몬스터·이벤트·기본 소재별 가나다순이�
     }
     for (const target of ['weapon', ...BUILD.parts.map(p => p.k)]) {
       for (const type of target === 'weapon' ? BUILD.weaponTypes.map(w => w.k) : ['shield-sword']) {
-        const expected = sorted.filter(s => target === 'weapon' ? s.weapons.some(w => w.t === type) : s.pieces[target]);
+        const expected = (target === 'weapon' ? sortedFor(type) : sorted).filter(s => target === 'weapon' ? s.weapons.some(w => w.t === type) : s.pieces[target]);
         for (const on of [true, false]) {
           vm.runInContext(`bdPick = { kind: "gear", bi: 0, target: ${JSON.stringify(target)} }; bdState.builds[0].wt = ${JSON.stringify(type)}; bdGearSk = ${on}; bdFillGear("");`, ctx);
           const rendered = () => [...els['#bd-modal-body'].innerHTML.matchAll(/data-v="([^"]+)"/g)].map(m => m[1]);
@@ -1136,7 +1142,7 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
     assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
   }
   assert.strictEqual(vm.runInContext("bdIcon('daim')", ctx), 'assets/monster/daim.png', '사용자 제공 아이콘 (2026-12-13)');
-  assert.strictEqual(vm.runInContext("bdIcon('winter-26')", ctx), 'assets/stone/event.png', '아이콘이 생기기 전 임시');
+  assert.strictEqual(vm.runInContext("bdIcon('winter-26')", ctx), 'assets/monster/winter-26.png');
 });
 
 // 2026-12-09 집중 최대 5→3: 장비 레벨도 최대치로 자른다 (카니발26 대검·해머·활 집중 5 → 3, 사용자 게임 확인).

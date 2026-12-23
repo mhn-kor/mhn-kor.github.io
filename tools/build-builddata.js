@@ -86,7 +86,7 @@ const HAND_SETS = [
     weaponSkills: [], weapons: [],
   },
   {
-    // 다가올해도 사냥해 겨울 축제 2026~2027. 이름은 게임 화면(2026-12-23 사용자 확인), 스타일강화 수치는 style-manual.json. 아이콘은 없음(build.js BD_NOICON).
+    // 다가올해도 사냥해 겨울 축제 2026~2027. 이름은 게임 화면(2026-12-23 사용자 확인), 스타일강화 수치는 style-manual.json.
     key: 'winter-26', name: '동계 축제26', en: 'Winter 2026', u: 3, id: 105, g: 1, o: 999, pieces: {},
     weaponSkills: [],
     weapons: [{ t: 'shield-sword', tn: '한손검', name: '스노우툴', e: '얼음', atk: 1649, ele: 1231, crit: 0, x: null, styleSelectable: true,

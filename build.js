@@ -54,7 +54,12 @@ const bdSet = key => {
 const bdOrderedSets = () => [...BUILD.sets].sort((a, b) =>
   (a.o ?? 999) - (b.o ?? 999) || a.g - b.g || a.u - b.u || a.id - b.id);
 /* 화면 목록 순서: 몬스터 → 이벤트 → 기본 소재, 각각 가나다순 (2026-12-23 사용자). 아종·희소종은 이름이 이어져 원종 뒤에 붙는다. */
-const bdListSets = () => [...BUILD.sets].sort((a, b) => a.g - b.g || bdKoCompare(a.name, b.name));
+const bdListSets = wt => [...BUILD.sets].sort((a, b) => a.g - b.g || bdKoCompare(bdSetLabel(a, wt), bdSetLabel(b, wt)));
+/* 목록·카드의 큰 이름. 고유 이름이 있는 이벤트 무기는 이벤트 이름 대신 무기 이름(동계 축제26 → 스노우툴, 2026-12-23 사용자). */
+const bdSetLabel = (s, wt) => {
+  const w = s.g === 1 && wt && s.weapons.find(x => x.t === wt);
+  return w && w.name !== `${s.name} ${w.tn}` ? w.name : s.name;
+};
 const bdWeaponOf = b => {
   const s = bdSet(b.w);
   return s ? s.weapons.find(w => w.t === b.wt) || null : null;
@@ -1108,7 +1113,7 @@ const BD_I = {
    brachy·a-somna 아이콘은 참조 사이트에 오르기 전까지 몬스터헌터 위키의 타 시리즈
    아이콘(MHWI·MHRS)을 임시로 담아 두었습니다 — 오르면 fetch-icons 로 교체합니다. */
 // 아이콘이 없는 세트는 이벤트 표류석 아이콘으로 대신한다. 이벤트 장비 아이콘은 mhn.quest에서 받는다 (tools/fetch-icons.js, 2026-10-23).
-const BD_NOICON = new Set(['winter-26']);   // 아이콘이 아직 없는 세트: 생기면 뺀다 (12/09 몬스터 3종은 2026-12-13 사용자 제공 아이콘)
+const BD_NOICON = new Set();   // 아이콘이 아직 없는 세트 키: 생기면 뺀다
 const bdIcon = key => (BD_NOICON.has(key) ? 'assets/stone/event.png' : `assets/monster/${key}.png`);
 const bdMon = key => `<img class="bd-mi" src="${esc(bdIcon(key))}" width="26" height="26" alt="" loading="lazy">`;
 const bdChips = list => list.map(x => `<span class="chip">${esc(x.s)}<b>${x.lv}</b></span>`).join('');
@@ -1151,7 +1156,7 @@ function bdCard(b, bi) {
       <span class="bd-body">
         <span class="bd-line bd-weapon-line">
           <button class="bd-pick" data-pick="${bi}:weapon">
-            ${ws ? bdMon(ws.key) + `<span class="bd-nm">${esc(ws.name)}</span>`
+            ${ws ? bdMon(ws.key) + `<span class="bd-nm">${esc(bdSetLabel(ws, b.wt))}</span>`
                  : '<span class="bd-nm empty">무기 선택</span>'}
           </button>
           ${w ? bdParamSlots(b, bi) : ''}
@@ -1440,7 +1445,7 @@ function bdSkillBody(name, cur = null) {
     ${armor.length ? `<p class="bd-gh">방어구 ${armor.length}</p>${armor.map(({ s, part, pc }) =>
       row(s, `${esc(s.name)} <span class="bd-srp">${esc(part.n)}</span>`, esc(pc.name), pc.skills, pc.slot)).join('')}` : ''}
     ${weapon.length ? `<p class="bd-gh">무기 ${weapon.length}</p>${weapon.map(({ s, ws, lv }) =>
-      row(s, esc(s.name), ws.length === s.weapons.length && ws.length > 1 ? `무기 전체 (${ws.length}종)` : ws.map(w => esc(w.tn)).join(' · '),
+      row(s, esc(ws.length === 1 ? bdSetLabel(s, ws[0].t) : s.name), ws.length === s.weapons.length && ws.length > 1 ? `무기 전체 (${ws.length}종)` : ws.map(w => esc(w.tn)).join(' · '),
         [{ s: name, lv }])).join('')}` : ''}
     ${stones.length ? `<p class="bd-gh">표류석</p><div class="bd-srs">${stones.map(({ g, sk }) =>
       `<span style="--c:${g.color}">표류석【${esc(g.group)}】<i>${esc(sk.rate)}</i></span>`).join('')}</div>` : ''}
@@ -1673,7 +1678,7 @@ function bdFillGear(q) {
   const needle = norm(q);
   const chosen = isW ? b.w : b[target];
 
-  const list = bdListSets().filter(s => (isW ? s.weapons.some(w => w.t === b.wt) : s.pieces[target]));
+  const list = bdListSets(isW && b.wt).filter(s => (isW ? s.weapons.some(w => w.t === b.wt) : s.pieces[target]));
   const rows = list.filter(s => {
     const item = isW ? s.weapons.find(w => w.t === b.wt) : s.pieces[target];
     /* 상세 필터 칩(벌레 타입·탄 종류 등)이 걸려 있으면 부가정보가 맞는 무기만 남깁니다. */
@@ -1717,13 +1722,14 @@ function bdGearCell(s, b, target, isW, chosen) {
   const tip = [s.name, item.name, sk, isW && item.x ? item.x.join(' · ') : '',
     !isW && item.slot ? `표류석 ${item.slot}칸` : ''].filter(Boolean).join(' · ');
   return `<button class="bd-lr cell${s.key === chosen ? ' on' : ''}" data-v="${esc(s.key)}"
-    title="${esc(tip)}" aria-label="${esc(s.name)}">${bdMon(s.key)}</button>`;
+    title="${esc(tip)}" aria-label="${esc(isW ? bdSetLabel(s, b.wt) : s.name)}">${bdMon(s.key)}</button>`;
 }
 
 function bdGearRow(s, b, target, isW, chosen) {
   return ((() => {
         const item = isW ? s.weapons.find(w => w.t === b.wt) : s.pieces[target];
         const sk = isW ? bdWSkills(s, item) : item.skills;
+        const label = isW ? bdSetLabel(s, b.wt) : s.name;
         /* 목록 요약줄도 카드와 같은 공식 아이콘을 씁니다. «공격 1463 · 불 1420» 처럼
            글자로 적으면 줄이 길어져 무기 이름이 잘립니다. */
         const meta = isW
@@ -1740,8 +1746,8 @@ function bdGearRow(s, b, target, isW, chosen) {
         return `<button class="bd-lr gear${s.key === chosen ? ' on' : ''}" data-v="${esc(s.key)}">
           ${bdMon(s.key)}
           <span class="bd-lt">
-            <b>${esc(s.name)}</b>
-            <i>${esc(item.name)}${meta ? ' <span class="bd-lm">' + meta + '</span>' : ''}</i>
+            <b>${esc(label)}</b>
+            <i>${esc(label === s.name ? item.name : s.name)}${meta ? ' <span class="bd-lm">' + meta + '</span>' : ''}</i>
             <span class="bd-ls">${sk.map(x => `<em>${esc(x.s)}<b>${x.lv}</b></em>`).join('')}</span>
             ${isW && item.x ? `<span class="bd-lx">${item.x.map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}
           </span>

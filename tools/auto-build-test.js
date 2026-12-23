@@ -444,7 +444,7 @@ const get = s => vm.runInContext(s, ctx);
   for (const type of get('BUILD.weaponTypes')) {
     const sets = get('abMonsters')(type.k);
     // 공격력 미공개 무기(수동 선등록)는 빠진다 (2026-10-23).
-    assert.deepStrictEqual(Array.from(sets, s => s.key), Array.from(get('bdListSets()').filter(s => s.weapons.some(w => w.t === type.k && w.atk != null)), s => s.key));
+    assert.deepStrictEqual(Array.from(sets, s => s.key), Array.from(get('bdListSets')(type.k).filter(s => s.weapons.some(w => w.t === type.k && w.atk != null)), s => s.key));
     get('abChangeWeapon')('wt', type.k);
     for (const set of sets) {
       get('abChangeWeapon')('monster', set.key);

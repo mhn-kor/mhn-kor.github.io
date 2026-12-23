@@ -32,7 +32,7 @@ function abCurve(s, b) {
 const abTargets = names => names.map(s => ({ s, min: 0, max: abMax(s) }));
 const abMelee = wt => !['light-gun', 'heavy-gun', 'bow'].includes(wt);
 // 공격력 미공개 무기(공식 수치 전에 수동 선등록한 장비)는 점수를 낼 수 없어 자동빌드 무기 목록에서 뺀다. 방어구는 그대로 후보.
-const abMonsters = wt => bdListSets().filter(s => s.weapons.some(w => w.t === wt && w.atk != null));
+const abMonsters = wt => bdListSets(wt).filter(s => s.weapons.some(w => w.t === wt && w.atk != null));
 const abElementSkill = b => {
   const element = bdWeaponOf(b)?.e;
   return ['불', '물', '번개', '얼음', '용'].includes(element) ? `${element}속성 공격 강화` : null;
@@ -1153,7 +1153,7 @@ function abRender() {
   $('#ab-screen').innerHTML = `<div class="ab-heading"><button class="btn ghost" data-ab-back>← 내 빌드</button><h2>자동빌드 (테스트중)</h2></div>
     <div class="ab-box ab-form-settings ab-weapon-settings"><h3>① 무기 설정</h3><div class="ab-config">
       <label>무기군<select data-ab="wt">${abOptions(BUILD.weaponTypes.filter(t => abMonsters(t.k).length).map(t => [t.k, t.n]), b.wt)}</select></label>
-      <label>몬스터·소재<select data-ab="monster">${abOptions(abMonsters(b.wt).map(s => [s.key, s.name]), b.w)}</select></label>
+      <label>몬스터·소재<select data-ab="monster">${abOptions(abMonsters(b.wt).map(s => [s.key, bdSetLabel(s, b.wt)]), b.w)}</select></label>
       <label class="ab-check"><input type="checkbox" data-ab="style20"${info.active ? ' checked' : ''}${info.available ? '' : ' disabled'}>${bdStyleLabel(info)}</label>
       <label>스타일<select data-ab="st"${info.stylePick ? '' : ' disabled'}>${abOptions([[0, '기본 스타일'], ...bdStylesOf(b.wt).map((n, i) => [i + 1, n])], b.st)}</select></label>
     </div><div class="ab-parameter">${BD_PARAM_LEVELS.map((lv, i) => `<label>Lv${lv} 파라미터<select data-ab-param="${i}"${bdParamOpen(info, i) ? '' : ' disabled'}>${abOptions([['', '미선택'], ...(info.profile?.parameters[lv] || []).map(p => [p.stat, `${{ atk: '공', crit: '회', ele: '속' }[p.stat]} +${p.value}${p.stat === 'crit' ? '%' : ''}`])], b.params[i] || '')}</select></label>`).join('')}</div>
