@@ -322,5 +322,23 @@
   "attack": "CUT",
   "perf": "POWER",
   "bonus": "PIERCE_TYPE_2"
+ },
+ "daimyohermitaur_insectglaive": {
+  "type": "SMASH",
+  "attack": "BLUNT",
+  "perf": "STAMINA",
+  "bonus": "SMASH_TYPE_1"
+ },
+ "acidic_glavenus_insectglaive": {
+  "type": "SMASH",
+  "attack": "CUT",
+  "perf": "POWER",
+  "bonus": "SMASH_TYPE_2"
+ },
+ "violet_mizutsune_insectglaive": {
+  "type": "SMASH",
+  "attack": "CUT",
+  "perf": "QUICK",
+  "bonus": "ENHANCEMENT_HARVEST_UP"
  }
 }

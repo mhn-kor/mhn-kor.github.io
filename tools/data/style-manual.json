@@ -63,5 +63,61 @@
     "source": "사용자 게임 확인 (로제스애로우 화면: 구간마다 속성 +14/+24·공격 +23/+38 → 20강 공격 +244·속성 +152). 나우칼 PinkRathian_Dragon 과 같고 선택지도 나우칼 값",
     "bonus20": { "atk": 244, "ele": 152, "crit": 0 },
     "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 100 }, { "stat": "crit", "value": 10 }]
+  },
+  "espi": {
+    "profile": "manual:espi-fire",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (구간마다 속성 +5/+8·공격 +5/+8 → 20강 공격 +52·속성 +52). 나우칼 Espinas_Fire 와 같고 선택지도 나우칼 값. 독속성 4종은 아래 무기군 항목",
+    "bonus20": { "atk": 52, "ele": 52, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 100 }, { "stat": "crit", "value": 10 }]
+  },
+  "espi:long-sword": {
+    "profile": "manual:espi-poison",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (독속성: 구간마다 속성 +3/+6·공격 +8/+12 → 20강 공격 +80·속성 +36). 나우칼 Espinas_Poison 과 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 80, "ele": 36, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 50 }, { "stat": "crit", "value": 10 }]
+  },
+  "espi:hunting-horn": {
+    "profile": "manual:espi-poison",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (독속성: 구간마다 속성 +3/+6·공격 +8/+12 → 20강 공격 +80·속성 +36). 나우칼 Espinas_Poison 과 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 80, "ele": 36, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 50 }, { "stat": "crit", "value": 10 }]
+  },
+  "espi:gunlance": {
+    "profile": "manual:espi-poison",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (독속성: 구간마다 속성 +3/+6·공격 +8/+12 → 20강 공격 +80·속성 +36). 나우칼 Espinas_Poison 과 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 80, "ele": 36, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 50 }, { "stat": "crit", "value": 10 }]
+  },
+  "espi:charge-blade": {
+    "profile": "manual:espi-poison",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (독속성: 구간마다 속성 +3/+6·공격 +8/+12 → 20강 공격 +80·속성 +36). 나우칼 Espinas_Poison 과 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 80, "ele": 36, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 50 }, { "stat": "crit", "value": 10 }]
+  },
+  "winter-25:dual-blades": {
+    "profile": "manual:winter-25-dual-blades",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (트윈리스 화면: 구간마다 속성 +3/+3/+5·공격 +3 → 20강 공격 +12·속성 +44). 나우칼 Tree2025_DualBlades 와 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 12, "ele": 44, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 50 }, { "stat": "crit", "value": 10 }]
+  },
+  "winter-25:bow": {
+    "profile": "manual:winter-25-bow",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (랩핑애로우 화면: 구간마다 속성 +13/+20·공격 +13/+20 → 20강 공격 +132·속성 +132). 나우칼 Tree2025_Bow 와 같고 선택지도 나우칼 값",
+    "bonus20": { "atk": 132, "ele": 132, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 100 }, { "stat": "crit", "value": 10 }]
+  },
+  "winter-26": {
+    "profile": "nowcalc:Element_2",
+    "checkedAt": "2026-12-23",
+    "source": "사용자 게임 확인 (스노우툴 화면: 구간마다 속성 +8/+12·공격 +8/+12 → 20강 공격 +80·속성 +80, 선택지도 사용자 확인). 나우칼 미반영 시점",
+    "bonus20": { "atk": 80, "ele": 80, "crit": 0 },
+    "parameters": [{ "stat": "atk", "value": 100 }, { "stat": "ele", "value": 100 }, { "stat": "crit", "value": 10 }]
   }
 }

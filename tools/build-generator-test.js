@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(__dirname, 'build-builddata.js'), 'utf8').split('/* CLI 실행 */')[0];
 const current = new Function(fs.readFileSync(path.join(root, 'build-data.js'), 'utf8') + ';return BUILD;')();
-const keys = ['guardian', 'summer-26'];
+const keys = ['guardian', 'summer-26', 'winter-26'];
 
 async function generate(only, upstreamExists) {
   let output = '';
@@ -49,7 +49,7 @@ async function generate(only, upstreamExists) {
     'mr-beast': [['shield-sword', 'MrBeast 소드']],
     'halloween-24': [['long-sword', '데스퍼레이션']],
     'halloween-25': [['hunting-horn', '스컬휘슬']],
-    'winter-25': [['dual-blades', '트윈리스'], ['bow', '래핑애로우']],
+    'winter-25': [['dual-blades', '트윈리스'], ['bow', '랩핑애로우']],
   };
   for (const only of [null, Object.keys(expected)]) {
     const generated = await generate(only, false);

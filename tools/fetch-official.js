@@ -48,6 +48,9 @@ function slugs(html, seg) {
   return out;
 }
 
+const ammoKey = ({ type, element }) => (element === 'NO_ELEMENT' ? { NORMAL: 'normal', PIERCING: 'pierce' }[type] || type
+  : type === 'NORMAL' ? element : `${type}-${element}`).toLowerCase();
+
 async function pool(items, fn) {
   let i = 0;
   const out = new Array(items.length);
@@ -168,6 +171,8 @@ async function main() {
       ...(sk.every(x => x.s) ? { sk: sk.map(({ s, lv }) => ({ s, lv })) } : {}),
       styleSelectable: weapon.customizationSpec?.styleSelectable === true,
       ...(weapon.gunlanceSpec ? { shelling: weapon.gunlanceSpec.shellingType.replace('SHELLING_', '').toLowerCase() } : {}),
+      // 보우건 탄 [종류, 장전 수]. 종류는 번들·wextra 의 키로 바꾼다 (번들이 틀린 예: 디노발드 아종 라보 관통탄을 참렬탄으로, 2026-12-23).
+      ...(weapon.bowgunSpec ? { ammo: weapon.bowgunSpec.ammo.map(a => [ammoKey(a.type), Number(a.capacity)]) } : {}),
       // 공식 속성병은 ELEMENT_<속성>, 번들·wextra 는 power(강속성병) 하나로 쓴다.
       ...(weapon.chargeBladeSpec ? { phial: weapon.chargeBladeSpec.phialType.replace('PHIAL_', '').toLowerCase().replace(/^element_.*/, 'power') } : {}) };
   }

@@ -6314,7 +6314,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_swordshield": {
   "atk": 1434,
@@ -6326,7 +6326,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_dualblades": {
   "atk": 1434,
@@ -6338,7 +6338,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_longsword": {
   "atk": 2103,
@@ -6350,7 +6350,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_hammer": {
   "atk": 1434,
@@ -6362,7 +6362,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_huntinghorn": {
   "atk": 2103,
@@ -6374,7 +6374,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_lance": {
   "atk": 1434,
@@ -6386,7 +6386,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_gunlance": {
   "atk": 2103,
@@ -6398,7 +6398,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false,
+  "styleSelectable": true,
   "shelling": "wide"
  },
  "espinas_switchaxe": {
@@ -6411,7 +6411,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_chargeblade": {
   "atk": 2103,
@@ -6423,7 +6423,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false,
+  "styleSelectable": true,
   "phial": "impact"
  },
  "espinas_bow": {
@@ -6436,7 +6436,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "espinas_heavybowgun": {
   "atk": 1434,
@@ -6448,7 +6448,21 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true,
+  "ammo": [
+   [
+    "paralysis",
+    5
+   ],
+   [
+    "spread-fire",
+    7
+   ],
+   [
+    "slicing-fire",
+    4
+   ]
+  ]
  },
  "espinas_lightbowgun": {
   "atk": 1434,
@@ -6460,7 +6474,21 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true,
+  "ammo": [
+   [
+    "spread-fire",
+    3
+   ],
+   [
+    "paralysis",
+    3
+   ],
+   [
+    "spread-fire",
+    4
+   ]
+  ]
  },
  "garangolm_greatsword": {
   "atk": 2371,
@@ -7977,7 +8005,7 @@
     "lv": 2
    }
   ],
-  "styleSelectable": false
+  "styleSelectable": true
  },
  "garangolm_insectglaive": {
   "atk": 2371,
@@ -9521,6 +9549,615 @@
    },
    {
     "s": "폭풍룡의 회오리날",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_greatsword": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_dualblades": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_longsword": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_lance": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "견수공세",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_gunlance": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "견수공세",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "shelling": "normal"
+ },
+ "daimyohermitaur_switchaxe": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_insectglaive": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_bow": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_heavybowgun": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "견수공세",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "water",
+    6
+   ],
+   [
+    "water",
+    7
+   ]
+  ]
+ },
+ "daimyohermitaur_lightbowgun": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "spread-water",
+    3
+   ],
+   [
+    "piercing-water",
+    3
+   ]
+  ]
+ },
+ "acidic_glavenus_greatsword": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_swordshield": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_dualblades": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_longsword": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_hammer": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_huntinghorn": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_lance": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_gunlance": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "shelling": "normal"
+ },
+ "acidic_glavenus_switchaxe": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_chargeblade": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "phial": "impact"
+ },
+ "acidic_glavenus_insectglaive": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_bow": {
+  "atk": 2127,
+  "ele": 596,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "acidic_glavenus_heavybowgun": {
+  "atk": 2698,
+  "ele": 0,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "paralysis",
+    5
+   ],
+   [
+    "normal",
+    6
+   ]
+  ]
+ },
+ "acidic_glavenus_lightbowgun": {
+  "atk": 2698,
+  "ele": 0,
+  "crit": -30,
+  "sk": [
+   {
+    "s": "힘 모으기【마비】",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "paralysis",
+    3
+   ],
+   [
+    "pierce",
+    3
+   ]
+  ]
+ },
+ "violet_mizutsune_greatsword": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_swordshield": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_dualblades": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_longsword": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_hammer": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_huntinghorn": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_lance": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_gunlance": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false,
+  "shelling": "wide"
+ },
+ "violet_mizutsune_switchaxe": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_chargeblade": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false,
+  "phial": "impact"
+ },
+ "violet_mizutsune_insectglaive": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_bow": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false
+ },
+ "violet_mizutsune_heavybowgun": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "piercing-fire",
+    6
+   ],
+   [
+    "fire",
+    6
+   ]
+  ]
+ },
+ "violet_mizutsune_lightbowgun": {
+  "atk": 2168,
+  "ele": 760,
+  "crit": 20,
+  "sk": [
+   {
+    "s": "불속성 공격 강화·경지",
+    "lv": 1
+   },
+   {
+    "s": "불속성 공격 강화",
+    "lv": 2
+   }
+  ],
+  "styleSelectable": false,
+  "ammo": [
+   [
+    "piercing-fire",
+    3
+   ],
+   [
+    "fire",
+    5
+   ]
+  ]
+ },
+ "daimyohermitaur_swordshield": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "견수공세",
+    "lv": 1
+   },
+   {
+    "s": "추격",
+    "lv": 1
+   }
+  ],
+  "styleSelectable": false
+ },
+ "daimyohermitaur_huntinghorn": {
+  "atk": 1322,
+  "ele": 1358,
+  "crit": 0,
+  "sk": [
+   {
+    "s": "강갑신",
+    "lv": 2
+   },
+   {
+    "s": "추격",
     "lv": 1
    }
   ],

@@ -60,6 +60,15 @@ for (const [set, type] of [['rathi', 'great-sword'], ['barr', 'long-sword'], ['b
   assert.strictEqual(get(set, type).style.source, 'same_monster');
   assert.deepStrictEqual(data(set, type), data(set, 'shield-sword'));
 }
+// 2026-12-23 사용자 게임 확인: 에스피나스(불·독 계열이 다름)·트윈리스·랩핑애로우·스노우툴.
+for (const w of output.weapons.filter(w => w.set === 'espi')) {
+  const poison = w.element === '독', d = output.profiles[w.style.profile];
+  assert.deepStrictEqual(d.bonus20, poison ? { atk: 80, ele: 36, crit: 0 } : { atk: 52, ele: 52, crit: 0 }, w.name);
+  assert.strictEqual(d.parameters[10][1].value, poison ? 50 : 100, w.name);
+}
+assert.deepStrictEqual(get('winter-25', 'dual-blades').style.stats20, { atk: 1915, ele: 560, crit: 0 });
+assert.deepStrictEqual(get('winter-25', 'bow').style.stats20, { atk: 1354, ele: 1590, crit: 0 });
+assert.deepStrictEqual(get('winter-26', 'shield-sword').style.stats20, { atk: 1729, ele: 1311, crit: 0 });
 const missingCalc = structuredClone(calc);
 delete missingCalc.weapons.Kadachi_SwordAndShield;
 assert.strictEqual(applyCalc(collect(build, source), missingCalc).weapons.find(w => w.set === 'tobi' && w.type === 'shield-sword').style.status, 'unknown');

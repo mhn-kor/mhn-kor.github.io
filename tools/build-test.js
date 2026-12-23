@@ -1107,7 +1107,7 @@ check('스킬 표시를 끄면 같은 목록이 아이콘 격자가 된다', () 
   assert.ok(on.includes('bd-gh') && !off.includes('bd-gh'), '격자에 소재 머리글이 남아 있습니다');
 });
 
-// 2026-12-09 업데이트 수작업 등록 (사용자 제공 패치 정리 이미지, 2026-12-13): 공식·번들 공개 전.
+// 2026-12-09 업데이트. 몬스터 3종은 공식 자료(2026-12-23, 수작업 값과 대조 후 전환·키 유지), 동계 축제26은 수작업 등록.
 check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다이묘자자미·동계 축제26', () => {
   const set = k => BUILD.sets.find(s => s.key === k);
   assert.deepStrictEqual(['s-mizu', 'a-glav', 'daim', 'winter-26'].map(k => [set(k).weapons.length, Object.keys(set(k).pieces).length]), [[14, 5], [14, 5], [12, 5], [1, 0]]);
@@ -1120,6 +1120,10 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
   const wsk = t => bdWSkills(daim, daim.weapons.find(w => w.t === t)).map(x => x.s + x.lv).join();
   assert.deepStrictEqual(['shield-sword', 'lance', 'heavy-gun', 'hunting-horn', 'bow'].map(wsk), ['견수공세1,추격1', '견수공세1', '견수공세1', '강갑신2,추격1', '강갑신2']);
   assert.strictEqual(set('winter-26').weapons[0].styleSelectable, true);
+  assert.strictEqual(set('winter-26').weapons[0].name, '스노우툴');
+  assert.ok(['s-mizu', 'a-glav', 'daim'].every(k => set(k).weapons.every(w => w.officialId) && !Object.values(set(k).pieces).some(p => p.name.startsWith(set(k).name))), '공식 이름');
+  assert.strictEqual(glav.find(w => w.t === 'light-gun').x.join(), '마비탄 3,관통탄 3', '번들(참렬탄)이 아니라 공식 탄');
+  assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(BUILD)), '번역 안 된 이름이 남았습니다 (SKILL_ALIAS)');
   // 신규 스킬은 설명만 있고 점수 없음 (견수공세는 조건부 대미지로 읽히지만 보류).
   for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']) {
     const rows = bdSkillLevels(n);
@@ -1133,6 +1137,7 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
 // 2026-12-09 집중 최대 5→3: 장비 레벨도 최대치로 자른다 (카니발26 대검·해머·활 집중 5 → 3, 사용자 게임 확인).
 check('장비 스킬 레벨은 스킬 최대치를 넘지 않는다 (집중 최대 3)', () => {
   assert.strictEqual(BUILD.maxLv['집중'], 3);
+  assert.ok(['집중', '점프 철인', '견수공세'].every(n => !vm.runInContext('SKILLDESC_MANUAL', ctx)[n]), '공식 설명으로 옮긴 스킬의 임시 설명 잔존');
   for (const t of ['great-sword', 'hammer', 'bow'])
     assert.deepStrictEqual(BUILD.sets.find(s => s.key === 'carnival-26').weapons.find(w => w.t === t).sk.find(k => k.s === '집중').lv, 3, t);
   for (const s of BUILD.sets) for (const k of [...Object.values(s.pieces).flatMap(p => p.skills), ...s.weaponSkills, ...s.weapons.flatMap(w => w.sk || [])])

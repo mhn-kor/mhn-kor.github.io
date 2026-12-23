@@ -20,9 +20,9 @@
     "crossCheck": "completed_with_source_policy",
     "crossCheckSite": "https://mhnowcalc.com/calc/",
     "counts": {
-      "supported": 324,
-      "unsupported": 438,
-      "unknown": 58
+      "supported": 341,
+      "unsupported": 422,
+      "unknown": 57
     },
     "nowcalc": {
       "source": "https://mhnowcalc.com/calc/build_editor_simple.php?lang=ko",
@@ -37,7 +37,7 @@
     "crossCheckCounts": {
       "compared": 266,
       "inherited": 5,
-      "manual": 53,
+      "manual": 70,
       "baseMatches": 265,
       "bonus20Matches": 220,
       "parametersMatches": 265
@@ -1535,6 +1535,210 @@
         "20": [
           {
             "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ]
+      }
+    },
+    "manual:espi-fire": {
+      "bonus20": {
+        "atk": 52,
+        "ele": 52,
+        "crit": 0
+      },
+      "parameters": {
+        "10": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "15": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "20": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ]
+      }
+    },
+    "manual:espi-poison": {
+      "bonus20": {
+        "atk": 80,
+        "ele": 36,
+        "crit": 0
+      },
+      "parameters": {
+        "10": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "15": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "20": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ]
+      }
+    },
+    "manual:winter-25-dual-blades": {
+      "bonus20": {
+        "atk": 12,
+        "ele": 44,
+        "crit": 0
+      },
+      "parameters": {
+        "10": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "15": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "20": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 50
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ]
+      }
+    },
+    "manual:winter-25-bow": {
+      "bonus20": {
+        "atk": 132,
+        "ele": 132,
+        "crit": 0
+      },
+      "parameters": {
+        "10": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "15": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
+            "value": 100
+          },
+          {
+            "stat": "crit",
+            "value": 10
+          }
+        ],
+        "20": [
+          {
+            "stat": "atk",
+            "value": 100
+          },
+          {
+            "stat": "ele",
             "value": 100
           },
           {
@@ -7612,7 +7816,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "shield-sword",
-      "name": "다이묘자자미 한손검",
+      "name": "듀얼컬러페이스",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7629,7 +7833,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "great-sword",
-      "name": "다이묘자자미 대검",
+      "name": "레드시저",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7646,7 +7850,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "long-sword",
-      "name": "다이묘자자미 태도",
+      "name": "크랩커터",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7663,7 +7867,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "dual-blades",
-      "name": "다이묘자자미 쌍검",
+      "name": "크랩혼",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7680,7 +7884,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "hunting-horn",
-      "name": "다이묘자자미 수렵피리",
+      "name": "셸캐스터네츠",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7697,7 +7901,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "lance",
-      "name": "다이묘자자미 랜스",
+      "name": "본클로랜스",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7714,7 +7918,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "gunlance",
-      "name": "다이묘자자미 건랜스",
+      "name": "시저건랜스",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7731,7 +7935,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "switch-axe",
-      "name": "다이묘자자미 슬래시액스",
+      "name": "시저액스",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7748,7 +7952,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "insect-glaive",
-      "name": "다이묘자자미 조충곤",
+      "name": "셸캐스터",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7765,7 +7969,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "light-gun",
-      "name": "다이묘자자미 라이트보우건",
+      "name": "스트라이프셸",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7782,7 +7986,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "heavy-gun",
-      "name": "다이묘자자미 헤비보우건",
+      "name": "버스터크랩",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -7799,7 +8003,7 @@
       "set": "daim",
       "sourceSet": "daim",
       "type": "bow",
-      "name": "다이묘자자미 활",
+      "name": "오바사미",
       "element": "물",
       "base": {
         "atk": 1322,
@@ -12641,7 +12845,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12658,7 +12870,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12675,7 +12895,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-poison",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 2183,
+          "ele": 330,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12692,7 +12920,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12709,7 +12945,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12726,7 +12970,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-poison",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 2183,
+          "ele": 330,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12743,7 +12995,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12760,7 +13020,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-poison",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 2183,
+          "ele": 330,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12777,7 +13045,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12794,7 +13070,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-poison",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 2183,
+          "ele": 330,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12811,7 +13095,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12828,7 +13120,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12845,7 +13145,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -12862,7 +13170,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:espi-fire",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1486,
+          "ele": 1486,
+          "crit": 20
+        }
       },
       "siteBaseMatches": true
     },
@@ -14281,7 +14597,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "shield-sword",
-      "name": "디노발드 아종 한손검",
+      "name": "잘파배틀러",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14298,7 +14614,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "great-sword",
-      "name": "디노발드 아종 대검",
+      "name": "잘파슈레더",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14315,7 +14631,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "long-sword",
-      "name": "디노발드 아종 태도",
+      "name": "잘파시미터",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14332,7 +14648,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "dual-blades",
-      "name": "디노발드 아종 쌍검",
+      "name": "유철의 오르토",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14349,7 +14665,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "hammer",
-      "name": "디노발드 아종 해머",
+      "name": "유철의 알칸",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14366,7 +14682,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "hunting-horn",
-      "name": "디노발드 아종 수렵피리",
+      "name": "유철의 스필드",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14383,7 +14699,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "lance",
-      "name": "디노발드 아종 랜스",
+      "name": "유철의 케톤",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14400,7 +14716,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "gunlance",
-      "name": "디노발드 아종 건랜스",
+      "name": "잘파버스터",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14417,7 +14733,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "switch-axe",
-      "name": "디노발드 아종 슬래시액스",
+      "name": "잘파스매셔",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14434,7 +14750,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "charge-blade",
-      "name": "디노발드 아종 차지액스",
+      "name": "유철의 마크마리",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14451,7 +14767,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "insect-glaive",
-      "name": "디노발드 아종 조충곤",
+      "name": "유철의 스피란",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -14468,7 +14784,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "light-gun",
-      "name": "디노발드 아종 라이트보우건",
+      "name": "잘파블리츠",
       "element": null,
       "base": {
         "atk": 2698,
@@ -14485,7 +14801,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "heavy-gun",
-      "name": "디노발드 아종 헤비보우건",
+      "name": "유철의 디라디컬",
       "element": null,
       "base": {
         "atk": 2698,
@@ -14502,7 +14818,7 @@
       "set": "a-glav",
       "sourceSet": "a-glav",
       "type": "bow",
-      "name": "디노발드 아종 활",
+      "name": "자르퍼애로우",
       "element": "마비",
       "base": {
         "atk": 2127,
@@ -16795,9 +17111,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "shield-sword",
-      "name": "타마미츠네 희소종 한손검",
+      "name": "파사의은부채 히메히카게",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16812,9 +17128,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "great-sword",
-      "name": "타마미츠네 희소종 대검",
+      "name": "파사의검 오무라사키",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16829,9 +17145,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "long-sword",
-      "name": "타마미츠네 희소종 태도",
+      "name": "파사의태도 이치몬지",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16846,9 +17162,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "dual-blades",
-      "name": "타마미츠네 희소종 쌍검",
+      "name": "파사의쌍도 츠루기타테하",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16863,9 +17179,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "hammer",
-      "name": "타마미츠네 희소종 해머",
+      "name": "파사의해머 우카노미타마",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16880,9 +17196,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "hunting-horn",
-      "name": "타마미츠네 희소종 수렵피리",
+      "name": "파사의방울 이나리노카미",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16897,9 +17213,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "lance",
-      "name": "타마미츠네 희소종 랜스",
+      "name": "파사의창 오사키토가",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16914,9 +17230,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "gunlance",
-      "name": "타마미츠네 희소종 건랜스",
+      "name": "파사의등창 이즈나토카",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16931,9 +17247,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "switch-axe",
-      "name": "타마미츠네 희소종 슬래시액스",
+      "name": "파사의검부 미카도아게하",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16948,9 +17264,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "charge-blade",
-      "name": "타마미츠네 희소종 차지액스",
+      "name": "파사의의부 오몬시로",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16965,9 +17281,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "insect-glaive",
-      "name": "타마미츠네 희소종 조충곤",
+      "name": "파사의치도 스미나가시",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16982,9 +17298,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "light-gun",
-      "name": "타마미츠네 희소종 라이트보우건",
+      "name": "파사의염총 야오노키츠네",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -16999,9 +17315,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "heavy-gun",
-      "name": "타마미츠네 희소종 헤비보우건",
+      "name": "파사의포 타마모고젠",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -17016,9 +17332,9 @@
     },
     {
       "set": "s-mizu",
-      "sourceSet": "s-mizu",
+      "sourceSet": "v-mizu",
       "type": "bow",
-      "name": "타마미츠네 희소종 활",
+      "name": "파사의영궁 쿠즈노하",
       "element": "불",
       "base": {
         "atk": 2168,
@@ -17213,7 +17529,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:winter-25-dual-blades",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1915,
+          "ele": 560,
+          "crit": 0
+        }
       },
       "siteBaseMatches": true
     },
@@ -17221,7 +17545,7 @@
       "set": "winter-25",
       "sourceSet": "winter-25",
       "type": "bow",
-      "name": "래핑애로우",
+      "name": "랩핑애로우",
       "element": "번개",
       "base": {
         "atk": 1222,
@@ -17230,7 +17554,15 @@
       },
       "baseSource": "mhn.quest",
       "style": {
-        "status": "unsupported"
+        "status": "supported",
+        "profile": "manual:winter-25-bow",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1354,
+          "ele": 1590,
+          "crit": 0
+        }
       },
       "siteBaseMatches": true
     },
@@ -17238,7 +17570,7 @@
       "set": "winter-26",
       "sourceSet": "winter-26",
       "type": "shield-sword",
-      "name": "동계 축제26 한손검",
+      "name": "스노우툴",
       "element": "얼음",
       "base": {
         "atk": 1649,
@@ -17247,8 +17579,15 @@
       },
       "baseSource": "build-data.js",
       "style": {
-        "status": "unknown",
-        "reason": "원본 소재 정보 없음"
+        "status": "supported",
+        "profile": "nowcalc:Element_2",
+        "source": "manual",
+        "checkedAt": "2026-12-23",
+        "stats20": {
+          "atk": 1729,
+          "ele": 1311,
+          "crit": 0
+        }
       }
     },
     {
@@ -18674,11 +19013,6 @@
     {
       "set": "s-mizu",
       "type": "bow",
-      "reason": "원본 소재 정보 없음"
-    },
-    {
-      "set": "winter-26",
-      "type": "shield-sword",
       "reason": "원본 소재 정보 없음"
     },
     {

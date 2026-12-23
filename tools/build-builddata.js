@@ -43,7 +43,7 @@ const WEAPONS = [
 const WEAPON_KEYS = new Set(WEAPONS.map(w => w[0]));
 
 /* 임시 데이터로 저장된 빌드·공유 링크의 키는 계속 유지한다. */
-const SET_KEYS = { brac: 'brachy', 'a-somn': 'a-somna' };
+const SET_KEYS = { brac: 'brachy', 'a-somn': 'a-somna', 'v-mizu': 's-mizu' };
 const onlySets = process.argv.find(a => a.startsWith('--sets='))?.slice(7).split(',');
 
 /* 공식 장비 목록·공통 제작비용만으로 종류를 판단할 수 없는 이벤트 무기.
@@ -57,7 +57,7 @@ const EVENT_WEAPONS = {
   // halloween-2025
   'halloween-25': { types: ['hunting-horn'], names: { 'hunting-horn': '스컬휘슬' } },
   // holidays2025-2026
-  'winter-25': { types: ['dual-blades', 'bow'], names: { 'dual-blades': '트윈리스', bow: '래핑애로우' } },
+  'winter-25': { types: ['dual-blades', 'bow'], names: { 'dual-blades': '트윈리스', bow: '랩핑애로우' } },
   'spring-26': { types: ['light-gun'], names: { 'light-gun': '로즈어썰트' } },
 };
 
@@ -85,71 +85,11 @@ const HAND_SETS = [
     },
     weaponSkills: [], weapons: [],
   },
-  /* ── 2026-12-09 업데이트 (2026-12-13 사용자 제공 패치 정리 이미지). 공식·mhn.quest 공개 전 수작업 등록.
-     장비 이름은 임시(소재명 + 종류). 아이콘은 사용자 제공(몬스터 3종, 2026-12-13), 동계 축제26 은 없음(build.js BD_NOICON). 공식 데이터가 나오면 항목을 지우고 생성기 값으로 바꾼다
-     (번들 키가 여기 키와 다르면 SET_KEYS 로 연결해 저장 빌드·공유 링크를 유지). 신규 스킬은 점수 없음(build.js BD_PENDING_SKILLS). */
   {
-    key: 's-mizu', name: '타마미츠네 희소종', en: 'Soulseer Mizutsune', u: 6, id: 102, g: 0, o: 999,
-    pieces: {
-      helm: { name: '타마미츠네 희소종 머리', skills: [{ s: '록온', lv: 1 }, { s: '표적이 될 각오', lv: 1 }], slot: 2 },
-      mail: { name: '타마미츠네 희소종 몸', skills: [{ s: '불속성 공격 강화·경지', lv: 1 }, { s: '불속성 공격 강화', lv: 2 }], slot: 1 },
-      gloves: { name: '타마미츠네 희소종 팔', skills: [{ s: '불속성 공격 강화·경지', lv: 1 }, { s: '회심격【속성】', lv: 1 }, { s: '간파', lv: 1 }], slot: 1 },
-      belt: { name: '타마미츠네 희소종 허리', skills: [{ s: '불속성 공격 강화·경지', lv: 1 }, { s: '하이 차지【불】', lv: 1 }, { s: '무심', lv: 1 }], slot: 1 },
-      greaves: { name: '타마미츠네 희소종 다리', skills: [{ s: '불속성 공격 강화·경지', lv: 1 }, { s: '무심', lv: 2 }], slot: 1 },
-    },
-    weaponSkills: [{ s: '불속성 공격 강화·경지', lv: 1 }, { s: '불속성 공격 강화', lv: 2 }],
-    weapons: [
-      ['shield-sword', '한손검'], ['great-sword', '대검'], ['long-sword', '태도'], ['dual-blades', '쌍검'], ['hammer', '해머'],
-      ['hunting-horn', '수렵피리', ['회피거리UP', 'SP게이지 가속【소】', '회심률UP【대】']], ['lance', '랜스'], ['gunlance', '건랜스', ['확산형 포격']],
-      ['switch-axe', '슬래시액스', ['강격병']], ['charge-blade', '차지액스', ['유탄병']], ['insect-glaive', '조충곤', ['공투형', '절단', '퀵', '채취 제한 해제']],
-      ['light-gun', '라이트보우건', ['관통탄 3', '통상탄 5']], ['heavy-gun', '헤비보우건', ['관통탄 6', '통상탄 6']], ['bow', '활', ['Lv1 연사', 'Lv2 연사', 'Lv4 연사', 'Lv4 관통']],
-    ].map(([t, tn, x = null]) => ({ t, tn, name: `타마미츠네 희소종 ${tn}`, e: '불', atk: 2168, ele: 760, crit: 20, x })),
-  },
-  {
-    // 보우건만 공격력 2698·속성 없음, 나머지는 마비 596. 회심은 모두 -30%.
-    key: 'a-glav', name: '디노발드 아종', en: 'Acid Glavenus', u: 5, id: 103, g: 0, o: 999,
-    pieces: {
-      helm: { name: '디노발드 아종 머리', skills: [{ s: '힘 모으기【마비】', lv: 2 }, { s: '특수 스킬 위력 상승', lv: 1 }], slot: 1 },
-      mail: { name: '디노발드 아종 몸', skills: [{ s: '록온', lv: 1 }, { s: '투기 활성', lv: 2 }], slot: 1 },
-      gloves: { name: '디노발드 아종 팔', skills: [{ s: '공격·경지', lv: 1 }, { s: '앙갚음', lv: 1 }, { s: '공격 활성', lv: 1 }], slot: 1 },
-      belt: { name: '디노발드 아종 허리', skills: [{ s: '공격·경지', lv: 1 }, { s: '천안', lv: 1 }, { s: '공격 활성', lv: 1 }], slot: 1 },
-      greaves: { name: '디노발드 아종 다리', skills: [{ s: '힘 모으기【마비】', lv: 1 }, { s: '추가 공격【마비】', lv: 1 }], slot: 1 },
-    },
-    weaponSkills: [{ s: '힘 모으기【마비】', lv: 1 }],
-    weapons: [
-      ['shield-sword', '한손검'], ['great-sword', '대검'], ['long-sword', '태도'], ['dual-blades', '쌍검'], ['hammer', '해머'],
-      ['hunting-horn', '수렵피리', ['열상 내성', '청각 보호【소】', '속성치UP【대】']], ['lance', '랜스'], ['gunlance', '건랜스', ['일반형 포격']],
-      ['switch-axe', '슬래시액스', ['강격병']], ['charge-blade', '차지액스', ['유탄병']], ['insect-glaive', '조충곤', ['공투형', '절단', '파워', '혼신의 공투격']],
-      ['light-gun', '라이트보우건', ['마비탄 3', '관통탄 3']], ['heavy-gun', '헤비보우건', ['마비탄 5', '통상탄 6']], ['bow', '활', ['Lv2 연사', 'Lv3 연사', 'Lv3 확산', 'Lv4 확산']],
-    ].map(([t, tn, x = null]) => ({ t, tn, name: `디노발드 아종 ${tn}`, x, crit: -30,
-      ...(['light-gun', 'heavy-gun'].includes(t) ? { e: null, atk: 2698, ele: null } : { e: '마비', atk: 2127, ele: 596 }) })),
-  },
-  {
-    /* 12종(해머·차지액스 없음). 가드 가능 무기(한손검·랜스·건랜스·헤비보우건)는 견수공세 1, 나머지는 강갑신 2,
-       한손검·수렵피리는 추격 1 을 더 가진다 (이미지의 무기 아이콘을 사이트 아이콘과 대조해 읽음, 2026-12-13). */
-    key: 'daim', name: '다이묘자자미', en: 'Daimyo Hermitaur', u: 4, id: 104, g: 0, o: 999,
-    pieces: {
-      helm: { name: '다이묘자자미 머리', skills: [{ s: '강갑신', lv: 1 }, { s: '점프 철인', lv: 1 }], slot: 2 },
-      mail: { name: '다이묘자자미 몸', skills: [{ s: '물속성 공격 강화·경지', lv: 1 }, { s: '견수공세', lv: 2 }], slot: 1 },
-      gloves: { name: '다이묘자자미 팔', skills: [{ s: '강갑신', lv: 2 }, { s: '특수 게이지 가속', lv: 1 }], slot: 1 },
-      belt: { name: '다이묘자자미 허리', skills: [{ s: '반사', lv: 1 }, { s: '과감', lv: 1 }, { s: '특수 게이지 가속【가드】', lv: 1 }], slot: 1 },
-      greaves: { name: '다이묘자자미 다리', skills: [{ s: '견수공세', lv: 2 }, { s: '가드 성능', lv: 1 }], slot: 1 },
-    },
-    weaponSkills: [{ s: '강갑신', lv: 2 }],
-    weapons: [
-      ['shield-sword', '한손검', null, [{ s: '견수공세', lv: 1 }, { s: '추격', lv: 1 }]], ['great-sword', '대검'], ['long-sword', '태도'], ['dual-blades', '쌍검'],
-      ['hunting-horn', '수렵피리', ['불 내성UP', '움츠리기 무효', 'SP게이지 가속【대】'], [{ s: '강갑신', lv: 2 }, { s: '추격', lv: 1 }]],
-      ['lance', '랜스', null, [{ s: '견수공세', lv: 1 }]], ['gunlance', '건랜스', ['일반형 포격'], [{ s: '견수공세', lv: 1 }]],
-      ['switch-axe', '슬래시액스', ['강격병']], ['insect-glaive', '조충곤', ['공투형', '타격', '스태미나', '기절 위력 UP']],
-      ['light-gun', '라이트보우건', ['산탄 3', '관통탄 3']], ['heavy-gun', '헤비보우건', ['통상탄 6', '통상탄 7'], [{ s: '견수공세', lv: 1 }]],
-      ['bow', '활', ['Lv1 관통', 'Lv2 관통', 'Lv3 연사', 'Lv4 연사']],
-    ].map(([t, tn, x = null, sk]) => ({ t, tn, name: `다이묘자자미 ${tn}`, e: '물', atk: 1322, ele: 1358, crit: 0, x, ...(sk ? { sk } : {}) })),
-  },
-  {
-    // 다가올해도 사냥해 겨울 축제 2026~2027. 스타일 강화 Lv20 가능(수치 미확인이라 스타일 선택만).
+    // 다가올해도 사냥해 겨울 축제 2026~2027. 이름은 게임 화면(2026-12-23 사용자 확인), 스타일강화 수치는 style-manual.json. 아이콘은 없음(build.js BD_NOICON).
     key: 'winter-26', name: '동계 축제26', en: 'Winter 2026', u: 3, id: 105, g: 1, o: 999, pieces: {},
     weaponSkills: [],
-    weapons: [{ t: 'shield-sword', tn: '한손검', name: '동계 축제26 한손검', e: '얼음', atk: 1649, ele: 1231, crit: 0, x: null, styleSelectable: true,
+    weapons: [{ t: 'shield-sword', tn: '한손검', name: '스노우툴', e: '얼음', atk: 1649, ele: 1231, crit: 0, x: null, styleSelectable: true,
       sk: [{ s: '절대 회피【SP】', lv: 3 }, { s: '단결력【다가올해도 사냥해 겨울 축제】', lv: 1 }] }],
   },
 ];
@@ -200,6 +140,13 @@ const SKILL_ALIAS = {
   '嵐龍的驟天': '폭풍룡의 취천',
   '力量解放．境界': '힘의 해방·경지',
   '嵐龍的嵐渦刃': '폭풍룡의 회오리날',
+  /* 2026-12-09 신규 스킬 (공식 스킬 페이지 2026-12-23). */
+  '火屬性攻擊強化．境界': '불속성 공격 강화·경지',
+  '矢面的覺悟': '표적이 될 각오',
+  '穿眼': '천안',
+  '蓄力【麻痺】': '힘 모으기【마비】',
+  '剛甲身': '강갑신',
+  '堅守攻勢': '견수공세',
 };
 
 function objAt(src, idx) {
@@ -498,7 +445,8 @@ async function main() {
       let wmon = mon;
       const officialId = [slug, ...cands].filter(Boolean).map(c => `${c}_${suffix}`).find(id => specs[id]);
       const spec = specs[officialId];
-      if (spec) wmon = { ...mon, ...(spec.shelling ? { shelling: spec.shelling } : {}), ...(spec.phial ? { phial: spec.phial } : {}) };
+      if (spec) wmon = { ...mon, ...(spec.shelling ? { shelling: spec.shelling } : {}), ...(spec.phial ? { phial: spec.phial } : {}),
+        ...(spec.ammo ? { ammo: spec.ammo, 'heavy-ammo': spec.ammo } : {}) };
       if (wkey === 'insect-glaive') {
         const spec = [slug, ...cands].filter(Boolean).map(c => KIN[`${c}_${suffix}`]).find(Boolean);
         const z = e => KINSECT_ENUM[e] || e;

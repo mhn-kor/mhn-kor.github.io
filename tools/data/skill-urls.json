@@ -139,5 +139,11 @@
  "폭풍룡의 취천": "/ko/skills/amatsu_conversion",
  "힘의 해방·경지": "/ko/skills/latent_power_secret",
  "폭풍룡의 회오리날": "/ko/skills/amatsu_storm_edge",
- "불속성 공격 강화·경지": "/ko/skills/fire_attack_boost_secret"
+ "불속성 공격 강화·경지": "/ko/skills/fire_attack_boost_secret",
+ "표적이 될 각오": "/ko/skills/taunt",
+ "천안": "/ko/skills/lock_on_enhancement",
+ "힘 모으기【마비】": "/ko/skills/paralytic_surge",
+ "견수공세": "/ko/skills/revenge_guard",
+ "강갑신": "/ko/skills/sp_gauge_shield",
+ "점프 철인": "/ko/skills/jump_master"
 }
