@@ -1042,18 +1042,22 @@ check('무기군 비활성화 및 소재 선택 유지', () => {
   }
 });
 
-check('장비 선택창은 공식 방어구 순번을 공유하고 검색·아이콘 표시에도 유지한다', () => {
-  const sorted = [...BUILD.sets].sort((a, b) => a.o - b.o || a.g - b.g || a.u - b.u || a.id - b.id);
+check('장비 목록은 몬스터·이벤트·기본 소재별 가나다순이고 검색·아이콘 표시에도 유지한다', () => {
+  const sorted = [...BUILD.sets].sort((a, b) => a.g - b.g || a.name.localeCompare(b.name, 'ko'));
   const keys = list => list.map(s => s.key).join(',');
   const before = JSON.stringify(BUILD);
-  assert.strictEqual(keys(vm.runInContext('bdOrderedSets()', ctx)), keys(sorted));
+  assert.strictEqual(keys(vm.runInContext('bdListSets()', ctx)), keys(sorted));
+  // 아종·희소종은 원종 바로 뒤에 이어진다.
+  sorted.forEach((s, i) => { const m = /^(.+) (아종|희소종)$/.exec(s.name); if (m) assert.ok(sorted[i - 1].name.startsWith(m[1]), s.name); });
+  // 자동빌드 계산이 쓰는 순서는 공식 순번 그대로 둔다.
+  assert.strictEqual(keys(vm.runInContext('bdOrderedSets()', ctx)), keys([...BUILD.sets].sort((a, b) => a.o - b.o || a.g - b.g || a.u - b.u || a.id - b.id)));
   const save = vm.runInContext('({ state: bdState, pick: bdPick, sk: bdGearSk, wf: bdGearWf, bulkSk: bdBulkSk })', ctx);
   ctx.orderTestSave = save;
   try {
     vm.runInContext('bdState = { builds: [bdNewBuild()] }; bdGearWf = null; bdBulkSk = [];', ctx);
     const armor = sorted.filter(s => Object.keys(s.pieces).length);
     assert.strictEqual(keys(bdBulkRows('').map(r => r.s)), keys(armor));
-    // 스킬 일치 개수가 같으면 공식 순서, 다르면 일치 개수를 우선한다.
+    // 스킬 일치 개수가 같으면 목록 순서, 다르면 일치 개수를 우선한다.
     vm.runInContext('bdBulkSk = [{ s: "록온", c: "a" }, { s: "반동 경감", c: "b" }];', ctx);
     const skillRows = bdBulkRows('');
     assert.ok(skillRows.length);

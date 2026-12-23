@@ -439,12 +439,12 @@ const get = s => vm.runInContext(s, ctx);
   const fresh = await get('abSearch')({b:{...lance,st:1},direction:shield.id,targets:shield.targets,drift:true,lockon:true});
   assert.ok(fresh.pool.some(r=>r.b.helm==='new-guide-gear'),'장비 ID를 추천 규칙에 추가하지 않고도 새 후보 발견');
   get('BUILD.sets.pop()');
-  // 전체 소재 선택, 공식 순서, 존재하지 않는 무기군 전환과 강화 초기화를 검사한다.
+  // 전체 소재 선택, 목록 순서(가나다), 존재하지 않는 무기군 전환과 강화 초기화를 검사한다.
   let selectable = 0;
   for (const type of get('BUILD.weaponTypes')) {
     const sets = get('abMonsters')(type.k);
     // 공격력 미공개 무기(수동 선등록)는 빠진다 (2026-10-23).
-    assert.deepStrictEqual(Array.from(sets, s => s.key), Array.from(get('bdOrderedSets()').filter(s => s.weapons.some(w => w.t === type.k && w.atk != null)), s => s.key));
+    assert.deepStrictEqual(Array.from(sets, s => s.key), Array.from(get('bdListSets()').filter(s => s.weapons.some(w => w.t === type.k && w.atk != null)), s => s.key));
     get('abChangeWeapon')('wt', type.k);
     for (const set of sets) {
       get('abChangeWeapon')('monster', set.key);

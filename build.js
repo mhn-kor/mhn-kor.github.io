@@ -50,9 +50,11 @@ const bdSet = key => {
   const hit=bdSetIndex.get(key);
   return hit && BUILD.sets[hit.i]===hit.s && hit.s.key===key ? hit.s : BUILD.sets.find(s=>s.key===key);
 };
-/* 모든 장비 선택창은 저장된 공식 방어구 순번을 공유한다. 미등록 세트는 뒤로 둔다. */
+/* 자동빌드 계산이 쓰는 고정 순서(공식 방어구 순번). 동점 후보의 순서가 바뀌지 않게 화면 정렬과 나눈다. */
 const bdOrderedSets = () => [...BUILD.sets].sort((a, b) =>
   (a.o ?? 999) - (b.o ?? 999) || a.g - b.g || a.u - b.u || a.id - b.id);
+/* 화면 목록 순서: 몬스터 → 이벤트 → 기본 소재, 각각 가나다순 (2026-12-23 사용자). 아종·희소종은 이름이 이어져 원종 뒤에 붙는다. */
+const bdListSets = () => [...BUILD.sets].sort((a, b) => a.g - b.g || bdKoCompare(a.name, b.name));
 const bdWeaponOf = b => {
   const s = bdSet(b.w);
   return s ? s.weapons.find(w => w.t === b.wt) || null : null;
@@ -700,9 +702,8 @@ function bdOpenBulk(bi) {
   bdFillBulk('');
 }
 
-/* 공식 방어구 페이지 순서(o)대로 세우고, 이벤트 장비는 뒤로 갑니다. */
 function bdBulkSets() {
-  return bdOrderedSets().filter(s => Object.keys(s.pieces).length);
+  return bdListSets().filter(s => Object.keys(s.pieces).length);
 }
 
 /* 검색은 세트가 아니라 부위 단위로 겁니다. 세트만 걸러 다섯 칸을 다 보여 주면
@@ -1449,7 +1450,7 @@ function bdSkillBody(name, cur = null) {
 /* 이 스킬이 붙은 방어구(레벨 높은 순)·무기(소재·레벨별로 묶음)·표류석. */
 function bdSkillSources(name) {
   const armor = [], weapon = [];
-  for (const s of bdOrderedSets()) {
+  for (const s of bdListSets()) {
     for (const part of BD_PARTS()) {
       const pc = s.pieces[part.k], hit = pc && pc.skills.find(x => x.s === name);
       if (hit) armor.push({ s, part, pc, lv: hit.lv });
@@ -1672,7 +1673,7 @@ function bdFillGear(q) {
   const needle = norm(q);
   const chosen = isW ? b.w : b[target];
 
-  const list = bdOrderedSets().filter(s => (isW ? s.weapons.some(w => w.t === b.wt) : s.pieces[target]));
+  const list = bdListSets().filter(s => (isW ? s.weapons.some(w => w.t === b.wt) : s.pieces[target]));
   const rows = list.filter(s => {
     const item = isW ? s.weapons.find(w => w.t === b.wt) : s.pieces[target];
     /* 상세 필터 칩(벌레 타입·탄 종류 등)이 걸려 있으면 부가정보가 맞는 무기만 남깁니다. */

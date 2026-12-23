@@ -500,7 +500,7 @@ async function main() {
       u: mon.unlock ?? 99,
       id: mon.id ?? 9999,
       g: groupOf(key, mon),
-      /* 공식 방어구 페이지 순서. 목록에 없으면(이벤트 장비) 뒤로 보냅니다. */
+      /* 공식 방어구 페이지 순서(자동빌드 계산의 고정 순서, 화면은 가나다순). 목록에 없으면(이벤트 장비) 뒤로 보냅니다. */
       o: (i => (i < 0 ? 999 : i))(armorOrder.indexOf(slug)),
       pieces,
       weaponSkills,

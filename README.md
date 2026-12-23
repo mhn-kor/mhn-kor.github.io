@@ -880,7 +880,7 @@ node tools/build-test.js                                       # 무기 스킬 �
 ```
 
 순서에 이유가 있습니다. `build-builddata.js` 는 스킬 최대 레벨을 `skill-desc.js` 에서,
-방어구 나열 순서를 `official-names.json` 의 키 순서에서 읽습니다. `fetch-icons.js` 는
+세트 순번(`o`)을 `official-names.json` 의 키 순서에서 읽습니다(자동빌드 계산용 고정 순서. 화면의 장비 목록은 몬스터 → 이벤트 → 기본 소재, 각각 가나다순 — `bdListSets`, 2026-12-23). `fetch-icons.js` 는
 `build-data.js` 를 보고 빠진 아이콘을 찾습니다.
 
 두 몬스터만 갱신하려면 다른 세트·가디언·표류석을 유지하는 아래 명령을 사용합니다.

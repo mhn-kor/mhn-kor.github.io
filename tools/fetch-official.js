@@ -8,7 +8,7 @@
  * 슬러그 목록과 순서는 요청 한 번으로 얻습니다. 이름은 상세 페이지 <title> 에 있어
  * 모르는 슬러그만 골라 받습니다 — 신규 몬스터 하나면 20쪽 남짓입니다.
  *
- * 여기서 만든 official-names.json 의 키 순서가 곧 방어구 일괄선택 모달의 순서입니다.
+ * 여기서 만든 official-names.json 의 키 순서가 곧 BUILD 의 세트 순번(o)입니다. 화면 목록은 가나다순입니다(build.js bdListSets).
  */
 const fs = require('fs');
 const path = require('path');
@@ -100,7 +100,7 @@ async function main() {
       fresh[g.slug] = g.name;
     }
 
-    /* 공식 순서를 그대로 다시 씁니다. 이 순서가 방어구 일괄선택 목록의 순서입니다. */
+    /* 공식 순서를 그대로 다시 씁니다. 이 순서가 BUILD 의 세트 순번(o)이 됩니다. */
     for (const slug of list) {
       const nm = fresh[slug] || known[slug];
       if (!nm) continue;
