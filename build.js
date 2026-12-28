@@ -248,7 +248,7 @@ function bdCombineEffects(effects) {
   return list;
 }
 
-const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '강갑신', '중순격']);
+const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '강갑신', '중순격']);
 function bdEffects(desc, name = '', weapon = null) {
   // 'LvN의 효과와 더불어'는 LvN 효과를 물려받는다 (예: 견인불발 3 = Lv2 회심 +50% + 자체 열상).
   const inherit = name && /^Lv(\d)의 효과와 더불어\s*/.exec(desc);
