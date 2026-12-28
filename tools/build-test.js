@@ -1144,9 +1144,9 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
   assert.strictEqual(set('diab').weapons.find(w => w.t === 'hunting-horn').x.join(), '진동 무효,청각 보호【대】,공격력UP【소】', '듀얼호른 공식 연주');
   assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(BUILD)), '번역 안 된 이름이 남았습니다 (SKILL_ALIAS)');
   // 신규 스킬은 설명만 있고 점수 없음. 견수공세(나우칼 80%)·힘 모으기【마비】(마비 횟수별)는 반영 (2026-12-28 사용자).
-  for (const n of ['표적이 될 각오', '천안', '강갑신', '중순격']) {
+  for (const n of ['표적이 될 각오', '천안', '강갑신']) {
     const rows = bdSkillLevels(n);
-    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, 강갑신: 3, 중순격: 5 }[n], n);
+    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, 강갑신: 3 }[n], n);
     assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
   }
   const steadfast = { ...vm.runInContext('bdNewBuild', ctx)(), w: 'daim', wt: 'lance', mail: 'daim', greaves: 'daim' };

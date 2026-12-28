@@ -22,7 +22,8 @@ const abSkills = () => [...new Set([...Object.keys(BUILD.maxLv), ...abStonePool(
   .sort((a, b) => a.localeCompare(b, 'ko'));
 /* 같은 단위의 단일 효과만 증가 곡선으로 비교한다. 복합/확률 효과는 임의 환산하지 않는다. */
 function abCurve(s, b) {
-  const rows = Array.from({ length: abMax(s) }, (_, i) => bdEffects(bdSkillDesc(s, i + 1) || '', s, bdWeaponOf(b)));
+  const w = { ...bdWeaponOf(b), shield: bdScoreWeapon(b).shield };
+  const rows = Array.from({ length: abMax(s) }, (_, i) => bdEffects(bdSkillDesc(s, i + 1) || '', s, w));
   if (rows.some(r => r.length !== 1 || r[0].need || r[0].perBaseCrit || !(r[0].v > 0))) return null;
   const key = e => [e.k, e.pct, e.el, e.onCrit].join(':');
   if (rows.some(r => key(r[0]) !== key(rows[0][0]))) return null;
@@ -116,8 +117,8 @@ const AB_RULES = {
       recommended:[], avoid:['가드 성능','매진'], rates:{ '불퇴전':85 }, desc:'불퇴전 4~5 · 반사 1 이상. 가드 성능은 우대하지 않습니다. 매진은 앞회피로 불퇴전을 꺼서 쓰지 않습니다.',
       note:'반사 효과는 임의 피해 점수로 더하지 않습니다.' },
     { id:'lance-shield', wt:'lance', style:'실드 태클', name:'실드태클 · 돌진 유지',
-      required:[abT('가드 성능',5),abT('반사',1,5),abT('불퇴전',4,5)], recommended:[], avoid:['매진'], rates:{ '불퇴전':85 },
-      desc:'가드 성능 5 · 반사 1 이상 · 불퇴전 4~5. 돌진 중 가드를 활용합니다.',
+      required:[abT('가드 성능',5),abT('반사',1,5),abT('불퇴전',4,5)], recommended:[], avoid:['매진'], rates:{ '불퇴전':85 }, charge:{ rate:75, skills:['중순격'], label:'방패 묶음' },
+      desc:'가드 성능 5 · 반사 1 이상 · 불퇴전 4~5. 돌진 중 가드를 활용합니다. 실드 태클이 공격의 약 75%라 중순격은 그 몫에만 계산합니다.',
       note:'반사 효과는 임의 피해 점수로 더하지 않습니다.' },
     { id:'sa-base', wt:'switch-axe', style:'', name:'기본 · 검/도끼 변형', required:[], recommended:[], avoid:[], metas:['변형 공격 강화'],
       rates:{ '변형 공격 강화':50 }, phialShare:60,
@@ -207,6 +208,9 @@ const AB_RULES = {
     { id:'gl-base-normal', wt:'gunlance', style:'', shell:'일반형', name:'기본 · 일반형 풀버스트', required:[abT('포술',5)],
       recommended:[abT('포술·경지',0,'MAX')], avoid:[], shellShare:60,
       desc:'탄이 5발(포술 3 이상 6발)로 많아 저스트 회피 → 파생 참격 연속기 → 풀버스트로 전탄을 쏟아붓습니다. 저스트 회피는 컨트롤로 처리하고 탄 대미지를 올리는 포술 5가 핵심입니다.' },
+    { id:'gl-blast', wt:'gunlance', style:'블래스트 대시', name:'블래스트 대시', required:[], recommended:[], avoid:[],
+      charge:{ rate:10, skills:['중순격'], label:'방패 묶음' },
+      desc:'날아가서 때리는 첫 타만 방패 타격이라 중순격은 공격의 약 10%에만 계산합니다. 그 밖의 운용 지침은 아직 없습니다.' },
     { id:'cb-base', wt:'charge-blade', style:'', name:'기본 · 가드 카운터', required:[abT('가드 성능',3,5)],
       recommended:[abT('불퇴전',0,5)], avoid:['매진'],
       desc:'가드 성능 최소3·목표5. 가드 후 카운터 고출력·초고출력으로 반격하며 불퇴전을 권장 후보로 비교합니다. 매진은 불퇴전을 꺼서 쓰지 않습니다.' },
@@ -228,7 +232,8 @@ const AB_RULES = {
     { id:'sns-dive', wt:'shield-sword', style:'파고들어베기', name:'파고들어베기 · 절단/다타수', required:[], recommended:[], avoid:['불퇴전'],
       desc:'방패 대신 칼 공격의 다타수로 절단·상태이상 활용을 비교합니다. 임의 타수 배율은 더하지 않습니다.' },
     { id:'sns-rush', wt:'shield-sword', style:'저스트러시', name:'저스트러시 · 가드베기', required:[abT('가드 성능',5)], recommended:[], avoid:[],
-      desc:'가드 성능5 확보 후 가드베기 연계와 대미지 투자로 구성합니다.' },
+      charge:{ rate:60, skills:['중순격'], label:'방패 묶음' },
+      desc:'가드 성능5 확보 후 가드베기 연계와 대미지 투자로 구성합니다. 가드베기의 약 60%가 방패 타격이라 중순격은 그 몫에만 계산합니다.' },
     { id:'gs-element', wt:'great-sword', style:['','격앙참'], when:'element', coreSlot:1, name:'{style} · 대검 운용', required:[],
       recommended:[abT('차지 마스터',0,'MAX'),abT('차지 스톡',0,3)], avoid:[],
       desc:'모으기 연계에 차지 마스터·차지 스톡을 우선 검토하고 남은 장비는 공격에 투자합니다. 태클을 무피해로 가정하지 않습니다.' },

@@ -185,7 +185,7 @@ const bdRate = (name, w) => { const r = BD_RATE[name]; return r == null ? 100 : 
 /* 공격 묶음: 특정 공격에서만 터지는 스킬은 그 공격의 비중으로 따로 계산한다.
    점수 = 비중 × (묶음 스킬 100% 적용) + (1 − 비중) × (묶음 스킬 없음). 효과를 평균내면 두 효과가 곱해지는 몫과 회심 100% 상한이 틀어진다.
    - 차지 묶음: 운용 규칙 행의 charge {rate, skills, label} (예: 해머 수면 치기의 유타·향음 강화 + 차지 마스터, 2026-10-22 사용자,
-     수렵피리 기본의 향음 묶음 = 향음 공격 비중, 2026-10-30 사용자).
+     수렵피리 기본의 향음 묶음 = 향음 공격 비중, 2026-10-30 사용자, 중순격의 방패 묶음 = 방패 타격 비중, 2026-12-28 사용자).
    - 변형 공격: 변형 공격 강화를 쓰는 무기는 변형 공격 타격만 발동률 비중으로 따로 계산한다. 그 타격의 회심은 100%에서 멈추고
      나머지 공격은 남은 회심으로 계산한다. 변형 공격 강화가 붙는 타격에는 체인지 부스트가 항상 붙는다(also) (2026-10-25 사용자).
      운용 규칙 행의 morphWith 스킬은 그 타격에만 붙어 묶음에 함께 넣는다 (예: 차지액스 검 강화 비연 = 엑스호퍼 타격만, 2026-10-25 사용자). */
@@ -226,7 +226,8 @@ const bdCompareAmmo = b => ['light-gun', 'heavy-gun'].includes(b.wt)
 const bdScoreWeapon = b => {
   const w = bdWeaponOf(b), ammo = bdCompareAmmo(b);
   return { ...w, ...(ammo ? { x: [ammo] } : {}),
-    fallbash: b.wt === 'shield-sword' && !b.st && b.snsMode === 'fallbash', paralysis: bdStyleRule(b)?.paralysis || 2 };
+    fallbash: b.wt === 'shield-sword' && !b.st && b.snsMode === 'fallbash', paralysis: bdStyleRule(b)?.paralysis || 2,
+    shield: !!bdStyleRule(b)?.charge?.skills.includes('중순격') };
 };
 
 /* 경지 설명의 순서 차이를 흡수한다. 데이터에 설명이 추가되면 원래 스킬에 연결된다. */
@@ -248,7 +249,7 @@ function bdCombineEffects(effects) {
   return list;
 }
 
-const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '강갑신', '중순격']);
+const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '강갑신']);
 function bdEffects(desc, name = '', weapon = null) {
   // 'LvN의 효과와 더불어'는 LvN 효과를 물려받는다 (예: 견인불발 3 = Lv2 회심 +50% + 자체 열상).
   const inherit = name && /^Lv(\d)의 효과와 더불어\s*/.exec(desc);
@@ -286,6 +287,11 @@ function bdEffects(desc, name = '', weapon = null) {
   if (name === '추가 공격【폭파】') {
     const m = /공격력이 (\d+) 상승/.exec(desc);
     return m ? [{ k: 'atk', v: +m[1] * bdRate(name, weapon) / 100, raw: +m[1], rate: bdRate(name, weapon), scope: '폭파 1회 발동분' }] : [];
+  }
+  // 중순격: 방패 묶음이 있는 스타일(운용 규칙 charge)의 방패 타격에만 공격력 %로 붙는다 (2026-12-28 사용자).
+  if (name === '중순격') {
+    const m = /위력이 (\d+)% 상승/.exec(desc);
+    return m && weapon?.shield ? [{ k: 'atk', pct: 1, v: +m[1], cond: true, scope: '방패 타격 기준' }] : [];
   }
   if (name === '힘 모으기【마비】') {
     const m = /공격력이 (\d+).*최대 (\d+)회/.exec(desc), hits = weapon?.paralysis || 2;
@@ -374,7 +380,7 @@ const BD_BASE_HP = 110;
 /* 반복 탐색은 같은 설명을 재해석하지 않는다. 설명·무기 적용 조건이 바뀌면 다른 키 사용. */
 const bdEffectCache = new Map();
 function bdCachedEffects(desc, name, weapon) {
-  const key=`${name}\u0001${desc}\u0001${weapon?.t}\u0001${weapon?.e}\u0001${weapon?.x?.join('\u0002')}\u0001${!!weapon?.fallbash}\u0001${weapon?.paralysis}`;
+  const key=`${name}\u0001${desc}\u0001${weapon?.t}\u0001${weapon?.e}\u0001${weapon?.x?.join('\u0002')}\u0001${!!weapon?.fallbash}\u0001${weapon?.paralysis}\u0001${!!weapon?.shield}`;
   if (!bdEffectCache.has(key)) {
     if (bdEffectCache.size>=4096) bdEffectCache.clear();
     bdEffectCache.set(key,bdEffects(desc,name,weapon));

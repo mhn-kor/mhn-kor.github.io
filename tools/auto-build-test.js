@@ -334,7 +334,9 @@ const get = s => vm.runInContext(s, ctx);
     const wide=gl('방사형 포격'), spread=gl('확산형 포격'), normal=gl('일반형 포격');
     assert.deepStrictEqual([wide,spread,normal].map(b=>get('abStyleRow')(b).id),['gl-base-wide','gl-base-spread','gl-base-normal']);
     assert.ok(req(wide).includes('포술5')&&req(wide).includes('집중3')&&req(spread).includes('포술5')&&!req(spread).includes('집중3'));
-    assert.ok(!get('abStyleRow')({...wide,st:1}),'다른 스타일은 지침 없음');
+    { const blast=get('abStyleRow')({...wide,st:1}); // 블래스트 대시는 중순격 방패 묶음만 (2026-12-28), 운용 지침 없음
+      assert.ok(blast.id==='gl-blast'&&!blast.required.length&&!blast.recommended.length&&!blast.shellShare); }
+    assert.ok(!get('abStyleRow')({...wide,st:2}),'가드 리로드는 지침 없음');
     // 방사형(100%)은 공격력 스킬이 점수에 안 붙고 포술이 붙는다. 확산형(60%)은 공격력이 참격 몫만큼만.
     get('BUILD.sets').push({key:'test-gl',name:'검수',weapons:[],pieces:{helm:{slot:0,skills:[{s:'공격',lv:5}]},mail:{slot:0,skills:[{s:'포술',lv:5}]}}});
     try {

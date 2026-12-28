@@ -51,6 +51,12 @@ function rules() {
   assert.strictEqual(assumed('저스트 모으기 해방',{wt:'bow',st:0}),true);
   for(const s of ['공격적인 방어','견수공세']) assert.strictEqual(assumed(s,{wt:'gunlance'}),false,'미확인 동작은 OFF');
   assert.strictEqual(assumed('견수공세',{wt:'lance'}),true,'견수공세는 가드 동작 무기에서 ON');
+  // 중순격: 방패 묶음 비중만큼 공격력 %만 (한손검 저스트러시 60·랜스 실드 태클 75·건랜스 블래스트 대시 10), 다른 스타일은 0.
+  for(const [wt,shares] of [['shield-sword',[0,0,60]],['lance',[0,75,0]],['gunlance',[0,10,0]],['charge-blade',[0,0,0]]]) shares.forEach((share,st)=>{
+    const b={...get('bdNewBuild')(),w:'mizu',wt,st}, weapon=get('bdScoreWeapon')(b), e=get('bdEffects')(get('bdSkillDesc')('중순격',5),'중순격',weapon);
+    assert.deepStrictEqual(Array.from(e,x=>[x.k,x.pct,x.v].join()),share?['atk,1,90']:[],`중순격 ${wt}/${st}`);
+    assert.strictEqual(get('bdBranch')(b,weapon)?.skills.includes('중순격')?get('bdBranch')(b,weapon).rate:0,share);
+  });
   const surge=st=>get('bdStats')({...get('bdNewBuild')(),w:'halloween-25',wt:'hunting-horn',st,helm:'a-glav',greaves:'a-glav'}).co.A;
   assert.deepStrictEqual([surge(0),surge(1),surge(2)],[315,315,540],'힘 모으기【마비】3: 향타만 마비 3회');
   assert.strictEqual(assumed('공격적인 방어',{wt:'great-sword',st:2,w:seed('mizu','great-sword').w}),true);
