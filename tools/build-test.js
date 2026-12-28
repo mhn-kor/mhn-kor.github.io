@@ -1135,12 +1135,16 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
   assert.strictEqual(glav.find(w => w.t === 'light-gun').x.join(), '마비탄 3,관통탄 3', '번들(참렬탄)이 아니라 공식 탄');
   assert.strictEqual(set('diab').weapons.find(w => w.t === 'hunting-horn').x.join(), '진동 무효,청각 보호【대】,공격력UP【소】', '듀얼호른 공식 연주');
   assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(BUILD)), '번역 안 된 이름이 남았습니다 (SKILL_ALIAS)');
-  // 신규 스킬은 설명만 있고 점수 없음 (견수공세는 조건부 대미지로 읽히지만 보류).
-  for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']) {
+  // 신규 스킬은 설명만 있고 점수 없음. 견수공세만 나우칼 발동률 80%로 반영 (2026-12-28 사용자).
+  for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '중순격']) {
     const rows = bdSkillLevels(n);
-    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, '힘 모으기【마비】': 3, 강갑신: 3, 견수공세: 5, 중순격: 5 }[n], n);
+    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, '힘 모으기【마비】': 3, 강갑신: 3, 중순격: 5 }[n], n);
     assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
   }
+  const steadfast = { ...vm.runInContext('bdNewBuild', ctx)(), w: 'daim', wt: 'lance', mail: 'daim', greaves: 'daim' };
+  const onOff = [true, false].map(on => vm.runInContext('bdStats', ctx)({ ...steadfast, cond: { 견수공세: on } }));
+  assert.deepStrictEqual(onOff.map(x => +x.co.F.toFixed(2)), [1.24, 1], '견수공세 5 = 30% × 80%');
+  assert.strictEqual(onOff[0].score, 3323, '나우칼 3324와 반올림 차이만');
   assert.strictEqual(vm.runInContext("bdIcon('daim')", ctx), 'assets/monster/daim.png', '사용자 제공 아이콘 (2026-12-13)');
   assert.strictEqual(vm.runInContext("bdIcon('winter-26')", ctx), 'assets/monster/winter-26.png');
 });

@@ -49,7 +49,8 @@ function rules() {
     assert.strictEqual(assumed('변형 공격 강화',{wt,st}),valid,`변형 공격 강화 ${wt}/${st}`);
   assert.strictEqual(assumed('차지 스톡',{wt:'bow',st:1}),false,'활 회피 근접공격은 모으기 없음');
   assert.strictEqual(assumed('저스트 모으기 해방',{wt:'bow',st:0}),true);
-  assert.strictEqual(assumed('공격적인 방어',{wt:'gunlance'}),false,'미확인 동작은 OFF');
+  for(const s of ['공격적인 방어','견수공세']) assert.strictEqual(assumed(s,{wt:'gunlance'}),false,'미확인 동작은 OFF');
+  assert.strictEqual(assumed('견수공세',{wt:'lance'}),true,'견수공세는 가드 동작 무기에서 ON');
   assert.strictEqual(assumed('공격적인 방어',{wt:'great-sword',st:2,w:seed('mizu','great-sword').w}),true);
   // 기본 가정: OFF·조건부 후보·SP 구간·연계 스킬, 사용자 칩·직접 지정.
   for(const s of ['불굴','재난대처능력','그룹 사냥 강화【공격】','힘의 해방','투기 활성','속성 공격 증강【SP】','돌파구'])

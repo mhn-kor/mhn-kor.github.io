@@ -168,7 +168,7 @@ const bdStatusBoostApplies = (name, w) => bdHasStatus(w, BD_STATUS_BOOST[name]);
    추가 공격 독·마비는 상태 유지율, 폭파는 발동 1회당 10% (2026-10-19). 독 지속 피해는 미반영. */
 const BD_RATE = {
   '완전 충전': 100, '연격': 90, '약점 특효': 85, '앙심': 85, '저스트 교격【지속】': 85,
-  '진가 발휘': 80, '무심': 80, '공격적인 방어': 80, '겁혈 망토': 80, '체인지 부스트': 80, '저스트 모으기 해방': 80,
+  '진가 발휘': 80, '무심': 80, '공격적인 방어': 80, '견수공세': 80, '겁혈 망토': 80, '체인지 부스트': 80, '저스트 모으기 해방': 80,
   '적정 거리 위력 UP': 80, '차지 마스터': 80, '비연': { d: 80, w: { 'dual-blades': 20, hammer: 20, 'switch-axe': 20 } },
   '기습': 75, '돌파구': 75, '매진': 70, '추격': 60, '힘의 해방': 55, '투기 활성': 53,
   '용맹': 50, '불퇴전': 50, '귀화 망토': 50, '속성 공격 증강【SP】': 50, '차지 스톡': 50, '전화위복': 50,
@@ -245,7 +245,7 @@ function bdCombineEffects(effects) {
   return list;
 }
 
-const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '견수공세', '중순격']);
+const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '중순격']);
 function bdEffects(desc, name = '', weapon = null) {
   // 'LvN의 효과와 더불어'는 LvN 효과를 물려받는다 (예: 견인불발 3 = Lv2 회심 +50% + 자체 열상).
   const inherit = name && /^Lv(\d)의 효과와 더불어\s*/.exec(desc);
@@ -268,7 +268,7 @@ function bdEffects(desc, name = '', weapon = null) {
   if (weapon?.t === 'gunlance' && ['포술', '포술·경지'].includes(name)) return [];
   /* 부위 파괴 축적은 HP 대미지가 아니다. 동작 한정 효과도 일반 대미지와 구분한다. */
   /* 2026-12-09 업데이트 신규 스킬은 점수에 넣지 않는다. 공식 공개 후 실제로 시험해 보고 넣는다 (2026-12-13 사용자).
-     견수공세는 조건부 대미지로 읽히지만 같은 이유로 보류. */
+     견수공세는 나우칼 발동률 80%로 반영 (2026-12-28 사용자). */
   if (BD_PENDING_SKILLS.has(name)) return [];
   if (name.startsWith('파괴왕') || ['라스트 샷', '후발 주자', '각성의 일격', '사냥꾼의 결속', '저스트 교격', '저스트 교격【지속】'].includes(name)) return [];
   if (BD_DAMAGE_SCOPE[name]) {
