@@ -18,6 +18,7 @@ const abStonePool = () => {
 const abSkills = () => [...new Set([...Object.keys(BUILD.maxLv), ...abStonePool().keys()])]
   .filter(s => !BD_STATUS_BOOST[s] || bdStatusBoostApplies(s, bdWeaponOf(abState.b)))
   .filter(s => s !== '상태 이상 축적 시 위력 UP' || bdBuildupApplies(bdWeaponOf(abState.b)))
+  .filter(s => s !== '힘 모으기【마비】' || bdHasStatus(bdWeaponOf(abState.b), '마비'))
   .sort((a, b) => a.localeCompare(b, 'ko'));
 /* 같은 단위의 단일 효과만 증가 곡선으로 비교한다. 복합/확률 효과는 임의 환산하지 않는다. */
 function abCurve(s, b) {
@@ -103,7 +104,7 @@ let abState = { b: { ...bdNewBuild(), w: 'mizu', wt: 'shield-sword' }, direction
 /* 자동세팅 규칙 데이터. docs/weapons/*.md 운용 규칙 표와 1:1 (tools/auto-build-rules-test.js가 대조).
    지침 변경은 해당 행을 고친다. 함수에 무기·스타일 조건을 따로 하드코딩하지 않는다.
    styles: style ''=기본 스타일. mode=같은 스타일 안의 운용 성향. when=무기 조건 (element/raw=속성·상태이상 유무, attr/noattr=불·물·번개·얼음·용 속성 유무(상태이상·병 제외), brutal=무기 기본 회심 음수: 같은 스타일의 일반 행보다 우선).
-   morphWith=변형 공격 타격에만 붙어 변형 공격 묶음에 함께 넣는 스킬 (build.js bdBranch). phialShare=슬래시액스 병이 터지는 공격 비중 % (강격병 공격 +15%·강속성병 속성 +25%를 이 비중만큼, build.js bdStats). max 'MAX'=스킬 최대.
+   morphWith=변형 공격 타격에만 붙어 변형 공격 묶음에 함께 넣는 스킬 (build.js bdBranch). phialShare=슬래시액스 병이 터지는 공격 비중 % (강격병 공격 +15%·강속성병 속성 +25%를 이 비중만큼, build.js bdStats). paralysis=한 판 마비 횟수 (힘 모으기【마비】 발동률, 없으면 2회, build.js BD_PARALYSIS_SURGE). max 'MAX'=스킬 최대.
    metas=지침 메타(점수와 무관하게 메타 후보에 항상 보이는 주축 스킬). rates=스타일별 발동률 {스킬: %} (BD_RATE 덮어쓰기). charge=차지 묶음 {rate, skills}: 같은 차지 공격에 함께 붙는 스킬을 묶어 비중으로 계산 (build.js bdBranch, 변형 공격 강화 무기는 자동으로 변형 공격 묶음). label=방향 이름 접두. coreSlot=권장 첫 스킬이 방향 핵심에 없으면 넣을 칸. modes=허용 보우건 탄 운용. note=근거 추가 설명. */
 const abT = (s, min, max = min) => ({ s, min, max });
 const AB_RULES = {
@@ -177,7 +178,7 @@ const AB_RULES = {
     { id:'hh-agile', wt:'hunting-horn', style:'민첩의 선율', name:'민첩의 선율 · 강화 상태 진타', required:[], recommended:[], avoid:['유타·향음 강화'], rates:{ '유타·향음 강화':12 },
       desc:'공격으로 20칸 스택을 채워 강화 상태에 들어가고, 강화 중 고배율 진타를 2~3번 넣습니다. 향음 공격이 없어 유타·향음 강화는 진타에만 붙어 비권장이고(직접 넣으면 발동률 12%), 속성·공격력·전체 대미지로 스펙을 올리면 진타도 같이 오릅니다.' },
     { id:'hh-percuss-raw', wt:'hunting-horn', style:'향타', when:'noattr', name:'향타 · 추가타 연계 (무속성)', required:[],
-      recommended:[abT('연격',0,'MAX'),abT('진가 발휘',0,'MAX')], avoid:['유타·향음 강화'], rates:{ '유타·향음 강화':37 },
+      recommended:[abT('연격',0,'MAX'),abT('진가 발휘',0,'MAX')], avoid:['유타·향음 강화'], rates:{ '유타·향음 강화':37 }, paralysis:3,
       desc:'향타·가락치기 뒤 일반 공격과 SP 타격마다 완성한 악보 수만큼 추가타가 붙습니다. 추가타가 공격 사이를 채워 연격, 타수가 많아 진가 발휘를 권장합니다. 유타·향음 강화는 추가타에만 붙어 비권장(직접 넣으면 발동률 37%)입니다.' },
     { id:'hh-percuss-element', wt:'hunting-horn', style:'향타', when:'attr', name:'향타 · 추가타 연계 (속성)', required:[],
       recommended:[abT('진가 발휘',0,'MAX')], avoid:['유타·향음 강화'], rates:{ '유타·향음 강화':37 },

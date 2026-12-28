@@ -175,6 +175,9 @@ const BD_RATE = {
   '유타·향음 강화': 20, '저스트 교격': 10, '변형 공격 강화': 10,
   '추가 공격【독】': 27, '추가 공격【마비】': 20, '추가 공격【폭파】': 10,
 };
+/* 힘 모으기【마비】 발동률(%, Lv1~3): 최대 누적(레벨 공격력 × 최대 횟수) 대비 전투 평균. 한 판 마비 횟수별 (2026-12-28 사용자: 10성 기준 2회,
+   수렵피리 향타 3회 = 운용 규칙 행 paralysis). 내성이 마비마다 2배라 n번째 마비는 첫 마비 시점의 1·3·7배에 걸린다고 보고 구간 평균을 5% 단위로 맞췄다. */
+const BD_PARALYSIS_SURGE = { 2: [75, 50, 35], 3: [90, 80, 60] };
 /* 다른 스킬을 켜면 바뀌는 발동률 (2026-10-31 사용자): 멸진룡의 갈망을 쓰면 전투 시작 때 채운 SP를 위험할 때 회피기로
    중간쯤 한 번 쓰고 다시 차지 않아, 그 뒤에만 무심이 발동한다(50~60%). 멸진룡이 없으면 SP를 초반에 써서 무심을 오래 받는다. */
 const BD_RATE_WITH = { '무심': { with: '멸진룡의 갈망', rate: 55 } };
@@ -223,7 +226,7 @@ const bdCompareAmmo = b => ['light-gun', 'heavy-gun'].includes(b.wt)
 const bdScoreWeapon = b => {
   const w = bdWeaponOf(b), ammo = bdCompareAmmo(b);
   return { ...w, ...(ammo ? { x: [ammo] } : {}),
-    fallbash: b.wt === 'shield-sword' && !b.st && b.snsMode === 'fallbash' };
+    fallbash: b.wt === 'shield-sword' && !b.st && b.snsMode === 'fallbash', paralysis: bdStyleRule(b)?.paralysis || 2 };
 };
 
 /* 경지 설명의 순서 차이를 흡수한다. 데이터에 설명이 추가되면 원래 스킬에 연결된다. */
@@ -245,7 +248,7 @@ function bdCombineEffects(effects) {
   return list;
 }
 
-const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '중순격']);
+const BD_PENDING_SKILLS = new Set(['표적이 될 각오', '천안', '강갑신', '중순격']);
 function bdEffects(desc, name = '', weapon = null) {
   // 'LvN의 효과와 더불어'는 LvN 효과를 물려받는다 (예: 견인불발 3 = Lv2 회심 +50% + 자체 열상).
   const inherit = name && /^Lv(\d)의 효과와 더불어\s*/.exec(desc);
@@ -283,6 +286,12 @@ function bdEffects(desc, name = '', weapon = null) {
   if (name === '추가 공격【폭파】') {
     const m = /공격력이 (\d+) 상승/.exec(desc);
     return m ? [{ k: 'atk', v: +m[1] * bdRate(name, weapon) / 100, raw: +m[1], rate: bdRate(name, weapon), scope: '폭파 1회 발동분' }] : [];
+  }
+  if (name === '힘 모으기【마비】') {
+    const m = /공격력이 (\d+).*최대 (\d+)회/.exec(desc), hits = weapon?.paralysis || 2;
+    if (!m || !bdHasStatus(weapon, '마비')) return [];
+    const rate = BD_PARALYSIS_SURGE[hits][m[2] - 1], raw = m[1] * m[2];
+    return [{ k: 'atk', v: raw * rate / 100, raw, rate, scope: `한 판 마비 ${hits}회 평균` }];
   }
   if (name === '상태 이상 축적 시 위력 UP') {
     const m = /대미지가 (\d+)% 증가/.exec(desc);
@@ -365,7 +374,7 @@ const BD_BASE_HP = 110;
 /* 반복 탐색은 같은 설명을 재해석하지 않는다. 설명·무기 적용 조건이 바뀌면 다른 키 사용. */
 const bdEffectCache = new Map();
 function bdCachedEffects(desc, name, weapon) {
-  const key=`${name}\u0001${desc}\u0001${weapon?.t}\u0001${weapon?.e}\u0001${weapon?.x?.join('\u0002')}\u0001${!!weapon?.fallbash}`;
+  const key=`${name}\u0001${desc}\u0001${weapon?.t}\u0001${weapon?.e}\u0001${weapon?.x?.join('\u0002')}\u0001${!!weapon?.fallbash}\u0001${weapon?.paralysis}`;
   if (!bdEffectCache.has(key)) {
     if (bdEffectCache.size>=4096) bdEffectCache.clear();
     bdEffectCache.set(key,bdEffects(desc,name,weapon));

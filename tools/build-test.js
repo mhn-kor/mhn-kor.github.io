@@ -195,6 +195,14 @@ check('추가 공격 독·마비는 나우칼 유지율(27·20%)을 곱한 기�
   }
 });
 
+check('힘 모으기【마비】는 마비 무기에서만 한 판 2회 평균 공격력을 더한다', () => {
+  for (const [i, atk] of [75, 200, 315].entries()) for (const e of [null, '독', '마비']) {
+    const { stats } = calcSkills([['힘 모으기【마비】', i + 1]], { e, ele: e ? 500 : 0 });
+    assert.strictEqual(stats.co.A, e === '마비' ? atk : 0);
+    assert.ok(!stats.conds.length, '체크 없이 반영');
+  }
+});
+
 check('일반·회심 분기는 회심률 0/100 및 역회심에서도 중복 배율 없이 계산한다', () => {
   for (const crit of [-20, 0, 25, 70, 100, 150]) for (const lv of [1, 3, 5]) {
     const ratio = [0, .3, .4, .5, .6, .8][lv], p = Math.max(0, Math.min(100, crit)) / 100;
@@ -1135,10 +1143,10 @@ check('12/09 신규 장비: 타마미츠네 희소종·디노발드 아종·다�
   assert.strictEqual(glav.find(w => w.t === 'light-gun').x.join(), '마비탄 3,관통탄 3', '번들(참렬탄)이 아니라 공식 탄');
   assert.strictEqual(set('diab').weapons.find(w => w.t === 'hunting-horn').x.join(), '진동 무효,청각 보호【대】,공격력UP【소】', '듀얼호른 공식 연주');
   assert.ok(!/[\u4e00-\u9fff]/.test(JSON.stringify(BUILD)), '번역 안 된 이름이 남았습니다 (SKILL_ALIAS)');
-  // 신규 스킬은 설명만 있고 점수 없음. 견수공세만 나우칼 발동률 80%로 반영 (2026-12-28 사용자).
-  for (const n of ['표적이 될 각오', '천안', '힘 모으기【마비】', '강갑신', '중순격']) {
+  // 신규 스킬은 설명만 있고 점수 없음. 견수공세(나우칼 80%)·힘 모으기【마비】(마비 횟수별)는 반영 (2026-12-28 사용자).
+  for (const n of ['표적이 될 각오', '천안', '강갑신', '중순격']) {
     const rows = bdSkillLevels(n);
-    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, '힘 모으기【마비】': 3, 강갑신: 3, 중순격: 5 }[n], n);
+    assert.ok(rows && rows.length === { '표적이 될 각오': 1, 천안: 1, 강갑신: 3, 중순격: 5 }[n], n);
     assert.ok(rows.every(([lv, d]) => vm.runInContext('bdEffects', ctx)(d, n, { t: 'lance', x: [] }).length === 0), `${n} 점수 없음`);
   }
   const steadfast = { ...vm.runInContext('bdNewBuild', ctx)(), w: 'daim', wt: 'lance', mail: 'daim', greaves: 'daim' };
